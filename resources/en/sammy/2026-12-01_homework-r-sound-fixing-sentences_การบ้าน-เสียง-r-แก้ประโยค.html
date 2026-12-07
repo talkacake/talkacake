@@ -895,7 +895,10 @@ function speakQuiz(id) {
 const MAX_SECONDS = 180;
 const recordings = {};
 let activeRec = null;
-const REC_MIME = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm', 'audio/ogg;codecs=opus']
+// Safari, and every browser on iPad/iPhone (they all use Apple's engine): record Apple's MP4, which iPads decode well.
+const IS_WEBKIT = /AppleWebKit/.test(navigator.userAgent) && !/Chrome\/|Chromium|Edg\//.test(navigator.userAgent);
+const REC_MIME = (IS_WEBKIT ? ['audio/mp4', 'audio/aac', 'audio/webm;codecs=opus', 'audio/webm']
+  : ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm', 'audio/ogg;codecs=opus'])
   .find(t => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
 
 function recBox(recId) {
@@ -953,7 +956,7 @@ async function toggleRecording(recId) {
     }
     saveRecording(recId, new Blob(chunks, { type: mr.mimeType || REC_MIME || 'audio/webm' }), secs);
   };
-  mr.start(1000);   // hand over the sound every second, so a take isn't lost if it ends early
+  mr.start(IS_WEBKIT ? undefined : 1000);   // elsewhere, hand over the sound every second, so a take isn't lost if it ends early
   const start = Date.now();
   setRecButton(box, 'recording');
   const time = box.querySelector('.rec-time');
