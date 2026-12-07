@@ -265,6 +265,7 @@
   .quiz-score { font-weight: 600; margin: 8px 0; }
   .recorder { border: 2px dashed #f59e0b; background: #fffbeb; }
   .rec-head { font-weight: 700; font-size: 1.15rem; }
+  .rec-upload { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: .9rem; }
   .rec-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 10px 0 4px; }
   .rec-btn, .send-btn, .save-btn { border: 0; border-radius: 999px; padding: 10px 18px; font-size: 1.05rem; cursor: pointer; font-family: inherit; }
   .rec-btn { background: #f59e0b; color: #fff; }
@@ -711,6 +712,7 @@
     <div class="rec-row">
       <button type="button" class="rec-btn" onclick="toggleRecording('r-sound')">🎙️ เริ่มอัด <span class="muted">(Start)</span></button>
       <span class="rec-time" aria-live="polite"></span>
+      <label class="rec-upload">📎 อัปโหลด <span class="muted">(Upload)</span><input type="file" accept="audio/*" hidden onchange="uploadRecording(this)"></label>
     </div>
     <div class="rec-msg" aria-live="polite"></div>
     <div class="rec-takes"></div>
@@ -730,6 +732,7 @@
     <div class="rec-row">
       <button type="button" class="rec-btn" onclick="toggleRecording('tricky-sentences')">🎙️ เริ่มอัด <span class="muted">(Start)</span></button>
       <span class="rec-time" aria-live="polite"></span>
+      <label class="rec-upload">📎 อัปโหลด <span class="muted">(Upload)</span><input type="file" accept="audio/*" hidden onchange="uploadRecording(this)"></label>
     </div>
     <div class="rec-msg" aria-live="polite"></div>
     <div class="rec-takes"></div>
@@ -758,6 +761,7 @@
     <div class="rec-row">
       <button type="button" class="rec-btn" onclick="toggleRecording('fun-day')">🎙️ เริ่มอัด <span class="muted">(Start)</span></button>
       <span class="rec-time" aria-live="polite"></span>
+      <label class="rec-upload">📎 อัปโหลด <span class="muted">(Upload)</span><input type="file" accept="audio/*" hidden onchange="uploadRecording(this)"></label>
     </div>
     <div class="rec-msg" aria-live="polite"></div>
     <div class="rec-takes"></div>
@@ -940,9 +944,16 @@ async function toggleRecording(recId) {
   mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
   mr.onstop = () => {
     stream.getTracks().forEach(t => t.stop());
-    saveRecording(recId, new Blob(chunks, { type: mr.mimeType || REC_MIME || 'audio/webm' }));
+    const secs = (Date.now() - start) / 1000;
+    if (activeRec && activeRec.mr === mr) {   // stopped by the phone or browser, not by the Stop button
+      clearInterval(activeRec.timer);
+      activeRec = null;
+      box.querySelector('.rec-time').textContent = '';
+      box.dataset.cutShort = String(Math.round(secs));
+    }
+    saveRecording(recId, new Blob(chunks, { type: mr.mimeType || REC_MIME || 'audio/webm' }), secs);
   };
-  mr.start();
+  mr.start(1000);   // hand over the sound every second, so a take isn't lost if it ends early
   const start = Date.now();
   setRecButton(box, 'recording');
   const time = box.querySelector('.rec-time');
@@ -1002,7 +1013,7 @@ function encodeWav(samples, rate) {
 }
 
 // A new recording replaces the old one. If nothing was recorded, the old one is kept.
-async function saveRecording(recId, raw) {
+async function saveRecording(recId, raw, secs) {
   const box = recBox(recId);
   try {
     if (!raw.size) {
@@ -1012,8 +1023,9 @@ async function saveRecording(recId, raw) {
     let blob = raw;
     let ext = raw.type.includes('mp4') ? 'm4a' : raw.type.includes('ogg') ? 'ogg' : 'webm';
     try {
-      blob = await toWav(raw);
-      ext = 'wav';
+      const wav = await toWav(raw);
+      const wavSecs = (wav.size - 44) / 2 / 22050;
+      if (!secs || wavSecs >= secs * 0.8 - 1) { blob = wav; ext = 'wav'; }   // else keep the original: the conversion lost sound
     } catch (e) {
       // keep the browser's own format if it can't be converted
     }
@@ -1022,12 +1034,34 @@ async function saveRecording(recId, raw) {
     const file = new File([blob], `sammy-homework-${box.dataset.label}.${ext}`, { type: blob.type });
     recordings[recId] = { recId, title: box.dataset.title, file, url: URL.createObjectURL(file) };
     setRecMsg(box, '');
+    if (box.dataset.cutShort) {
+      setRecMsg(box, `การอัดหยุดเองหลัง ${box.dataset.cutShort} วินาที ลองอัดใหม่ใน Safari หรือ Chrome (ไม่ใช่ในแอป LINE) หรือกด 📎 อัปโหลดไฟล์เสียงนะคะ `
+        + `(The recording stopped by itself after ${box.dataset.cutShort} seconds. Please record again in Safari or Chrome, not inside the LINE app, or press 📎 Upload.)`, '#b45309');
+      delete box.dataset.cutShort;
+    }
     renderTake(recId);
     renderSendList();
   } finally {
     box.querySelector('.rec-btn').disabled = false;
     setRecButton(box, recordings[recId] ? 'again' : 'start');
   }
+}
+
+// 📎 Upload: a recording made with the phone's own voice recorder app.
+function uploadRecording(input) {
+  const box = input.closest('.recorder'), recId = box.dataset.rec, f = input.files && input.files[0];
+  input.value = '';
+  if (!f) return;
+  if (activeRec && activeRec.recId === recId) stopRecording();
+  const old = recordings[recId];
+  if (old) URL.revokeObjectURL(old.url);
+  const ext = (f.name.split('.').pop() || 'm4a').toLowerCase();
+  const file = new File([f], `${HOMEWORK.student}-homework-${box.dataset.label}.${ext}`, { type: f.type || 'audio/mp4' });
+  recordings[recId] = { recId, title: box.dataset.title, file, url: URL.createObjectURL(file) };
+  setRecMsg(box, '📎 ได้ไฟล์แล้วค่ะ (File added.)', '#16a34a');
+  renderTake(recId);
+  renderSendList();
+  setRecButton(box, 'again');
 }
 
 function deleteRecording(recId) {
