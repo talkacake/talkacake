@@ -1023,19 +1023,25 @@ function stopRecording() {
 }
 
 // WAV plays on every phone and computer, so recordings are converted before saving or sending.
+const REC_RATE = 16000;   // speech stays clear; smaller files upload more reliably
 async function toWav(blob) {
   const Ctx = window.AudioContext || window.webkitAudioContext;
   const ctx = new Ctx();
   try {
     const decoded = await ctx.decodeAudioData(await blob.arrayBuffer());
-    const rate = 22050;
+    const rate = REC_RATE;
     const offline = new OfflineAudioContext(1, Math.max(1, Math.ceil(decoded.duration * rate)), rate);
     const source = offline.createBufferSource();
     source.buffer = decoded;
     source.connect(offline.destination);
     source.start();
     const rendered = await offline.startRendering();
-    return encodeWav(rendered.getChannelData(0), rate);
+    const data = rendered.getChannelData(0);
+    let peak = 0;
+    for (let i = 0; i < data.length; i += 8) peak = Math.max(peak, Math.abs(data[i]));
+    const wav = encodeWav(data, rate);
+    wav.peak = peak;   // how loud the loudest moment was (0-1)
+    return wav;
   } finally {
     ctx.close();
   }
@@ -1068,8 +1074,9 @@ async function saveRecording(recId, raw, secs) {
     let ext = raw.type.includes('mp4') ? 'm4a' : raw.type.includes('ogg') ? 'ogg' : 'webm';
     try {
       const wav = await toWav(raw);
-      const wavSecs = (wav.size - 44) / 2 / 22050;
-      if (!secs || wavSecs >= secs * 0.8 - 1) { blob = wav; ext = 'wav'; }   // else keep the original: the conversion lost sound
+      const wavSecs = (wav.size - 44) / 2 / REC_RATE;
+      if (!secs || wavSecs >= secs * 0.8 - 1) { blob = wav; ext = 'wav'; }
+      if (wav.peak < 0.01) box.dataset.quiet = '1';   // else keep the original: the conversion lost sound
     } catch (e) {
       // keep the browser's own format if it can't be converted
     }
@@ -1082,6 +1089,11 @@ async function saveRecording(recId, raw, secs) {
       setRecMsg(box, `การอัดหยุดเองหลัง ${box.dataset.cutShort} วินาที ลองอัดใหม่ใน Safari หรือ Chrome (ไม่ใช่ในแอป LINE) หรือกด 📎 อัปโหลดไฟล์เสียงนะคะ `
         + `(The recording stopped by itself after ${box.dataset.cutShort} seconds. Please record again in Safari or Chrome, not inside the LINE app, or press 📎 Upload.)`, '#b45309');
       delete box.dataset.cutShort;
+    }
+    if (box.dataset.quiet) {
+      setRecMsg(box, 'แทบไม่ได้ยินเสียงเลย ลองเช็กว่าไมค์ไม่ได้ปิดอยู่ แล้วอัดใหม่ หรือกด 📎 อัปโหลดไฟล์เสียงนะคะ '
+        + '(We could hardly hear anything. Check the microphone isn\'t muted, then record again, or press 📎 Upload.)', '#b45309');
+      delete box.dataset.quiet;
     }
     renderTake(recId);
     renderSendList();
