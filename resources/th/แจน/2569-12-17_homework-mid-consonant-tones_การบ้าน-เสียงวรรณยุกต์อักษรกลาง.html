@@ -297,6 +297,10 @@
   .in-app-tip { border: 2px solid #38bdf8; background: #f0f9ff; line-height: 1.6; }
   .in-app-tip button { margin-top: 8px; font: inherit; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; }
   .rec-limit { font-size: .85rem; }
+  #tts-help { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 50; max-width: 560px; margin: 0 auto; background: #f0f9ff; border: 2px solid #38bdf8; border-radius: 16px; padding: 14px 16px; line-height: 1.6; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+  #tts-help ul { margin: 6px 0; padding-left: 20px; } #tts-help p { margin: 6px 0 10px; }
+  #tts-help button { font: inherit; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; margin-right: 8px; }
+  .tts-link { font: inherit; font-size: .9rem; border: 0; background: none; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 6px 4px; }
 </style>
 </head>
 <body>
@@ -593,14 +597,70 @@ function togglePart(rowId, type) {
   if (el) el.classList.toggle('show');
 }
 
+// Reads Thai aloud. Tries each Thai voice on the device; if none starts, the student sees how to fix it (never silence).
+let ttsNow = null, ttsTry = 0;
+const thaiVoices = () => speechSynthesis.getVoices().filter(v => /^th\b/i.test(v.lang.replace('_', '-'))).sort((a, b) => b.localService - a.localService);
 function speakText(text) {
   if (!text) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'th-TH';
-  u.rate = 0.9;
-  speechSynthesis.speak(u);
+  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return ttsHelp();
+  const id = ++ttsTry, voices = thaiVoices();
+  if (speechSynthesis.getVoices().length && !voices.length) ttsHelp();   // the device has voices, but no Thai one
+  const attempt = n => {
+    if (id !== ttsTry) return;
+    const u = ttsNow = new SpeechSynthesisUtterance(text);   // kept in ttsNow: some browsers go silent if it's thrown away
+    u.lang = 'th-TH';
+    u.rate = 0.9;
+    if (voices[n]) u.voice = voices[n];
+    let settled = false;
+    const failed = () => {
+      if (settled || id !== ttsTry) return;
+      settled = true;
+      speechSynthesis.cancel();
+      if (n + 1 < voices.length) setTimeout(() => attempt(n + 1), 80); else ttsHelp();
+    };
+    u.onstart = u.onend = () => { settled = true; };
+    u.onerror = e => { if (e.error !== 'canceled' && e.error !== 'interrupted') failed(); };
+    setTimeout(failed, 3000);
+    speechSynthesis.resume();
+    speechSynthesis.speak(u);
+  };
+  // Speaking straight after cancel() is dropped by some phones, so wait a moment, but only when something was playing.
+  if (speechSynthesis.speaking || speechSynthesis.pending) { speechSynthesis.cancel(); setTimeout(() => attempt(0), 120); }
+  else attempt(0);
 }
+
+function ttsHelp() {
+  const ua = navigator.userAgent, apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const inApp = /\bLine\/|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(ua) || (apple && !/Safari\//.test(ua));
+  let tips;
+  if (inApp) tips = [apple ? 'เปิดหน้านี้ใน Safari ค่ะ (Open this page in Safari.)' : 'เปิดหน้านี้ใน Chrome ค่ะ (Open this page in Chrome.)'];
+  else if (apple) tips = ['ปิดโหมดเงียบ แล้วเพิ่มเสียง (Turn off silent mode and turn up the volume.)',
+    'โหลดเสียงภาษาไทย: ไปที่ Settings แล้วค้นหา Voices เลือก Thai (Download a Thai voice: in Settings, search for Voices and choose Thai.)'];
+  else if (/Android/.test(ua)) tips = ['เพิ่มเสียงสื่อ (Turn up the media volume.)',
+    'โหลดเสียงภาษาไทย: ไปที่ Settings แล้วค้นหา Text-to-speech เลือก Google แล้วโหลด Thai (Download a Thai voice: in Settings, search for Text-to-speech, choose Google, then install Thai.)'];
+  else if (/Windows/.test(ua)) tips = ['เปิดหน้านี้ใน Microsoft Edge ค่ะ มีเสียงภาษาไทยอยู่แล้ว (Open this page in Microsoft Edge. It already has Thai voices.)',
+    'หรือเพิ่มเสียงไทยใน Windows: Settings → Time & language → Speech → Add voices → Thai แล้วปิดและเปิด Chrome ใหม่ (Or add a Thai voice in Windows, then close and reopen Chrome.)'];
+  else tips = ['ลองเปิดหน้านี้ใน Chrome หรือ Edge ค่ะ (Try this page in Chrome or Edge.)',
+    'หรือโหลดเสียงภาษาไทยใน System Settings: ค้นหา Voice (Or add a Thai voice in System Settings: search for Voice.)'];
+  let box = document.getElementById('tts-help');
+  if (!box) { box = document.createElement('div'); box.id = 'tts-help'; box.setAttribute('role', 'alert'); document.body.appendChild(box); }
+  box.textContent = '';
+  const add = (tag, text, parent) => { const el = document.createElement(tag); el.textContent = text; (parent || box).appendChild(el); return el; };
+  add('b', '🔇 ไม่ได้ยินเสียง? (No sound?)');
+  const ul = add('ul', ''); tips.forEach(t => add('li', t, ul));
+  add('p', 'ทำการบ้านต่อได้ ไม่ต้องฟังเสียงก็ได้ค่ะ (You can carry on without the sound.)');
+  const copy = add('button', '📋 คัดลอกลิงก์ (Copy link)'); copy.type = 'button';
+  copy.onclick = async () => { try { await navigator.clipboard.writeText(location.href); copy.textContent = '✅ คัดลอกแล้ว (Copied)'; } catch (e) { prompt('ลิงก์ (Link)', location.href); } };
+  const close = add('button', '✕ ปิด (Close)'); close.type = 'button'; close.onclick = () => box.remove();
+}
+
+(function initTts() {
+  if (window.speechSynthesis) speechSynthesis.getVoices();   // some browsers only load the voices after the first ask
+  const bar = document.querySelector('header .subtitle') || document.querySelector('header');
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'tts-link'; b.textContent = '🔇 ไม่ได้ยินเสียง? (No sound?)'; b.onclick = ttsHelp;
+  if (bar) bar.appendChild(b);
+})();
 
 function speakMainText(rowId) {
   const block = document.getElementById(rowId);
