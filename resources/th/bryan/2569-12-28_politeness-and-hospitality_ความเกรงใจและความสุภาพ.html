@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/jpeg" href="../../../logo.jpg">
 <title>ความเกรงใจและความสุภาพ</title>
 <style>
   
@@ -229,6 +230,35 @@
     margin-top: 32px;
     font-size: .9rem;
   }
+  .checklist { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+  .ck-item { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: #fffdf9; }
+  .ck-item:has(input:checked) { background: #effaf2; border-color: #bfe3cd; }
+  .ck-row { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 1.3rem; line-height: 1.6; }
+  .ck-row input { width: 22px; height: 22px; flex: none; margin: 6px 0 0; accent-color: #2f8f5b; cursor: pointer; }
+  .ck-say { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 10px; cursor: pointer; font-size: .9rem; }
+  .ck-ipa, .ck-en { grid-column: 1 / -1; display: none; padding-left: 32px; line-height: 1.6; }
+  .ck-ipa { color: #7c3aed; }
+  .ck-en { color: #374151; }
+  .show-ipa .ck-ipa, .show-en .ck-en { display: block; }
+  .ck-tally { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-top: 10px; color: var(--muted); font-size: .9rem; }
+  .ck-clear { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 12px; cursor: pointer; font-size: .85rem; }
+  .card.customer-line { background: #fff4e8; border-color: #f3c99a; border-left: 6px solid #e8964a; }
+  .card.staff-line { background: #eaf4ff; border-color: #a9cdf0; border-left: 6px solid #4a90d9; }
+  .cq { border-top: 1px solid var(--line); padding: 12px 0; margin-top: 10px; }
+  .cq-q { font-size: 1.25rem; line-height: 1.7; } .cq-ipa { color: #7c3aed; } .cq-en { color: var(--muted); }
+  .cq-opts { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .cq-opt { font: inherit; font-size: 1.1rem; padding: 6px 14px; border: 2px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; }
+  .cq-opt small, .info small, .ck-i { display: block; color: #7c3aed; font-size: .85rem; font-weight: 400; }
+  .cq-opt.ok { background: #dcfce7; border-color: #22c55e; } .cq-opt.no { background: #fee2e2; border-color: #ef4444; }
+  .cq-say { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  .cq-r { font-weight: 600; }
+  .info { border: 2px dashed #a9cdf0; border-radius: 14px; padding: 12px 14px; margin-top: 14px; background: #f8fbff; }
+  .info ul { list-style: none; margin: 6px 0 0; padding: 0; } .info li { display: flex; justify-content: space-between; gap: 14px; padding: 6px 0; border-bottom: 1px dotted var(--line); } .info li:last-child { border: 0; } .info li span:last-child { text-align: right; }
+  .info-note { color: var(--muted); font-size: .85rem; margin: 6px 0 0; }
+  .map { display: block; width: 100%; max-width: 340px; margin: 14px auto 0; }
+  .mp-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 1.15rem; }
+  .mp-row small { display: block; color: #7c3aed; font-size: .85rem; } .mp-row select { font: inherit; padding: 6px 10px; border-radius: 10px; }
+  .mp-row.ok { color: #15803d; } .mp-row.no { color: #b91c1c; }
 </style>
 </head>
 <body>
@@ -246,1114 +276,724 @@
   
   <div class="subtitle">
     <button type="button" class="font-toggle" onclick="toggleThaiFont()">Aa เปลี่ยนฟอนต์</button>
+    <button type="button" class="font-toggle" aria-pressed="false" onclick="toggleAllIpa(this)">Show all IPA</button>
   </div>
 </header>
 
 <main>
 
 <section class="section">
-  <div class="heading-block" id="section-คําถามนําเข้าสู่บทเรียน" data-tts-lang="th-TH">
-    <h2 class="section-title">คำถามนำเข้าสู่บทเรียน</h2>
+  <div class="heading-block" id="section-lead-in" data-tts-lang="th-TH">
+    <h2 class="section-title">ชวนคุย</h2>
     <div class="controls heading-controls">
-      <button type="button" onclick="speakMainText('section-คําถามนําเข้าสู่บทเรียน')">🔊</button>
-      <button type="button" onclick="togglePart('section-คําถามนําเข้าสู่บทเรียน', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('section-คําถามนําเข้าสู่บทเรียน', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('section-lead-in')">🔊</button>
+      <button type="button" onclick="togglePart('section-lead-in', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('section-lead-in', 'support')">EN</button>
     </div>
-    <div class="ipa ipa-support">kham-tǎam nam khâo sùu bòt-riian</div>
-    <div class="support-text en-support">Lead-in Questions</div>
+    <div class="ipa ipa-support">chuan kui</div>
+    <div class="support-text en-support">Warm-up</div>
   </div>
-  <article class="card text-block" id="row-lead-in-questions-1" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">🏛️</span>
-    </div>
-
-    <div class="main-text thai">เวลาทำงานที่มหาวิทยาลัย ชอบมีคนช่วยไหมคะ</div>
-
+  <article class="card text-block" id="row-lead-in-1" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">🧊</span></div>
+    <div class="main-text thai">เค้กซื้อน้ำเย็นมา <br>คุณพูดว่าอะไรคะ</div>
     <div class="controls">
-      <button type="button" onclick="speakMainText('row-lead-in-questions-1')">🔊</button>
-      <button type="button" onclick="togglePart('row-lead-in-questions-1', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('row-lead-in-questions-1', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('row-lead-in-1')">🔊</button>
+      <button type="button" onclick="togglePart('row-lead-in-1', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-lead-in-1', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">wee-laa tam-ngaan thîi má-hǎa-wít-thá-yaa-lai, chɔ̂ɔp mii khon chûai mái ká</div>
-    <div class="support-text en-support">When working at the university, do you like having people help you?</div>
-
-    
-    <details class="examples" id="row-lead-in-questions-1-examples" data-tts-lang="th-TH">
+    <div class="ipa ipa-support">kéek sʉ́ʉ náam-yen maa <br>kun pûut wâa à-rai ká</div>
+    <div class="support-text en-support">Cake bought you some cold water. <br>What do you say?</div>
+    <details class="examples" id="row-lead-in-1-examples" data-tts-lang="th-TH">
       <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        ชอบครับ มีคนช่วยดีกว่าทำงานคนเดียวครับ
-      </div>
-
+      <div class="examples-main main-text thai">ขอบคุณ</div>
       <div class="controls">
-        <button type="button" onclick="speakMainText('row-lead-in-questions-1-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-lead-in-questions-1-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-lead-in-questions-1-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">chɔ̂ɔp kráp, mii khon chûai dii-gwàa tam-ngaan khon diiao kráp</div>
-      <div class="support-text en-support">I like it. Having someone help is better than working alone.</div>
+      <button type="button" onclick="speakMainText('row-lead-in-1-examples')">🔊</button>
+      <button type="button" onclick="togglePart('row-lead-in-1-examples', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-lead-in-1-examples', 'support')">EN</button>
+    </div>
+      <div class="ipa ipa-support">kɔ̀ɔp-kun</div>
+      <div class="support-text en-support">Thank you.</div>
     </details>
-  
   </article>
-<article class="card text-block" id="row-lead-in-questions-2" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">☕</span>
-    </div>
-
-    <div class="main-text thai">ถ้าเพื่อนร่วมงานซื้อกาแฟหรืออาหารให้ คุณจะพูดว่าอะไรคะ</div>
-
+  <article class="card text-block" id="row-lead-in-2" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">🏢</span></div>
+    <div class="main-text thai">ที่มหาลัย <br>ห้องน้ำอยู่ที่ไหนคะ</div>
     <div class="controls">
-      <button type="button" onclick="speakMainText('row-lead-in-questions-2')">🔊</button>
-      <button type="button" onclick="togglePart('row-lead-in-questions-2', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('row-lead-in-questions-2', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('row-lead-in-2')">🔊</button>
+      <button type="button" onclick="togglePart('row-lead-in-2', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-lead-in-2', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">tâa pʉ̂an-rûam-ngaan sʉ́ʉ gaa-faae rʉ̌ʉ aa-hǎan hâi, khun jà pûut wâa à-rai ká</div>
-    <div class="support-text en-support">If a colleague buys you coffee or food, what will you say?</div>
-
-    
-    <details class="examples" id="row-lead-in-questions-2-examples" data-tts-lang="th-TH">
+    <div class="ipa ipa-support">tîi má-hǎa-lai <br>hɔ̂ɔng-náam yùu tîi-nǎi ká</div>
+    <div class="support-text en-support">At your university, <br>where is the restroom?</div>
+    <details class="examples" id="row-lead-in-2-examples" data-tts-lang="th-TH">
       <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        ผมจะพูดว่า ขอบคุณมากครับ
-      </div>
-
+      <div class="examples-main main-text thai">อยู่ในตึก <br>ใกล้ห้องสมุด</div>
       <div class="controls">
-        <button type="button" onclick="speakMainText('row-lead-in-questions-2-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-lead-in-questions-2-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-lead-in-questions-2-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">pǒm jà pûut wâa khɔ̀ɔp-khun mâak kráp</div>
-      <div class="support-text en-support">I will say thank you very much.</div>
+      <button type="button" onclick="speakMainText('row-lead-in-2-examples')">🔊</button>
+      <button type="button" onclick="togglePart('row-lead-in-2-examples', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-lead-in-2-examples', 'support')">EN</button>
+    </div>
+      <div class="ipa ipa-support">yùu nai dtʉ̀k <br>glâi hɔ̂ɔng-sà-mùt</div>
+      <div class="support-text en-support">It's in the building, <br>near the library.</div>
     </details>
-  
   </article>
-<article class="card text-block" id="row-lead-in-questions-3" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">🏢</span>
-    </div>
-
-    <div class="main-text thai">เวลาอยากถามทางในตึกที่ไม่เคยไป จะพูดกับคนอื่นยังไงคะ</div>
-
+  <article class="card text-block" id="row-lead-in-3" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">🤝</span></div>
+    <div class="main-text thai">คนไทยชอบช่วยไหมคะ</div>
     <div class="controls">
-      <button type="button" onclick="speakMainText('row-lead-in-questions-3')">🔊</button>
-      <button type="button" onclick="togglePart('row-lead-in-questions-3', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('row-lead-in-questions-3', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('row-lead-in-3')">🔊</button>
+      <button type="button" onclick="togglePart('row-lead-in-3', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-lead-in-3', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">wee-laa yàak tǎam thaang nai dtèuk thîi mâi-khəəi-bpai, jà pûut gàp khon-ʉ̀ʉn yang-ngai ká</div>
-    <div class="support-text en-support">When you want to ask for directions in a building you have never been to, how do you talk to others?</div>
-
-    
-    <details class="examples" id="row-lead-in-questions-3-examples" data-tts-lang="th-TH">
+    <div class="ipa ipa-support">kon tai chɔ̂ɔp chûai mái ká</div>
+    <div class="support-text en-support">Do Thai people like to help?</div>
+    <details class="examples" id="row-lead-in-3-examples" data-tts-lang="th-TH">
       <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        ผมพูดว่า ขอถามหน่อยครับ ห้องนี้อยู่ที่ไหนครับ
-      </div>
-
+      <div class="examples-main main-text thai">ชอบ ช่วยทุกวัน</div>
       <div class="controls">
-        <button type="button" onclick="speakMainText('row-lead-in-questions-3-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-lead-in-questions-3-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-lead-in-questions-3-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">pǒm pûut wâa khɔ̌ɔ tǎam nɔ̀i kráp, hâwng níi yùu thîi-nǎi kráp</div>
-      <div class="support-text en-support">I say: Excuse me, where is this room?</div>
+      <button type="button" onclick="speakMainText('row-lead-in-3-examples')">🔊</button>
+      <button type="button" onclick="togglePart('row-lead-in-3-examples', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-lead-in-3-examples', 'support')">EN</button>
+    </div>
+      <div class="ipa ipa-support">chɔ̂ɔp, chûai túk-wan</div>
+      <div class="support-text en-support">Yes. They help every day.</div>
     </details>
-  
   </article>
 </section>
 
 <section class="section">
-  <div class="heading-block" id="section-คําศัพท์ใหม่-ความสุภาพแบบไทย" data-tts-lang="th-TH">
-    <h2 class="section-title">คำศัพท์ใหม่: ความสุภาพแบบไทย</h2>
+  <div class="heading-block" id="section-vocab" data-tts-lang="th-TH">
+    <h2 class="section-title">คำศัพท์ใหม่ 3 คำ</h2>
     <div class="controls heading-controls">
-      <button type="button" onclick="speakMainText('section-คําศัพท์ใหม่-ความสุภาพแบบไทย')">🔊</button>
-      <button type="button" onclick="togglePart('section-คําศัพท์ใหม่-ความสุภาพแบบไทย', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('section-คําศัพท์ใหม่-ความสุภาพแบบไทย', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('section-vocab')">🔊</button>
+      <button type="button" onclick="togglePart('section-vocab', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('section-vocab', 'support')">EN</button>
     </div>
-    <div class="ipa ipa-support">kham-sàp mài : khwaam-sù-pâap bɛ̀ɛp thai</div>
-    <div class="support-text en-support">New Vocabulary: Thai Politeness</div>
+    <div class="ipa ipa-support">kam-sàp mài sǎam kam</div>
+    <div class="support-text en-support">3 New Words</div>
   </div>
   <article class="card text-block" id="row-target-vocab-1" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">👌</span>
-    </div>
-
-    <div class="main-text thai">ไม่เป็นไร</div>
-
+    <div class="meta"><span class="emoji">🙏</span></div>
+    <div class="main-text thai">เกรงใจ</div>
     <div class="controls">
       <button type="button" onclick="speakMainText('row-target-vocab-1')">🔊</button>
       <button type="button" onclick="togglePart('row-target-vocab-1', 'ipa')">IPA</button>
       <button type="button" onclick="togglePart('row-target-vocab-1', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">mâi-bpen-rai</div>
-    <div class="support-text en-support">No problem / It is fine / You are welcome</div>
-
-    
+    <div class="ipa ipa-support">greeng-jai</div>
+    <div class="support-text en-support">I don't want to trouble you. (You feel bad when someone does something for you.)</div>
     <details class="examples" id="row-target-vocab-1-examples" data-tts-lang="th-TH">
       <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        ขอบคุณที่ช่วยครับ / ไม่เป็นไรค่ะ ยินดีช่วยเสมอค่ะ
-      </div>
-
+      <div class="examples-main main-text thai">อยากกินข้าวผัด แต่เกรงใจ</div>
       <div class="controls">
-        <button type="button" onclick="speakMainText('row-target-vocab-1-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-target-vocab-1-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-target-vocab-1-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">khɔ̀ɔp-khun thîi chûai kráp / mâi-bpen-rai kâ, yin-dii chûai sà-mə̌ə kâ</div>
-      <div class="support-text en-support">Thank you for helping. / You are welcome. Always happy to help.</div>
-    </details>
-  
-  </article>
-<article class="card text-block" id="row-target-vocab-2" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">🙏</span>
+      <button type="button" onclick="speakMainText('row-target-vocab-1-examples')">🔊</button>
+      <button type="button" onclick="togglePart('row-target-vocab-1-examples', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-target-vocab-1-examples', 'support')">EN</button>
     </div>
-
-    <div class="main-text thai">เกรงใจ</div>
-
+      <div class="ipa ipa-support">yàak gin kâao-pàt, dtɛ̀ɛ greeng-jai</div>
+      <div class="support-text en-support">I want to eat fried rice, but I don't want to trouble you.</div>
+    </details>
+  </article>
+  <article class="card text-block" id="row-target-vocab-2" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">👌</span></div>
+    <div class="main-text thai">ไม่เป็นไร</div>
     <div class="controls">
       <button type="button" onclick="speakMainText('row-target-vocab-2')">🔊</button>
       <button type="button" onclick="togglePart('row-target-vocab-2', 'ipa')">IPA</button>
       <button type="button" onclick="togglePart('row-target-vocab-2', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">greeng-jai</div>
-    <div class="support-text en-support">To be considerate / To feel reluctant to impose on someone</div>
-
-    
+    <div class="ipa ipa-support">mâi-bpen-rai</div>
+    <div class="support-text en-support">It's OK. / You're welcome.</div>
     <details class="examples" id="row-target-vocab-2-examples" data-tts-lang="th-TH">
       <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        ไม่ต้องซื้อกาแฟให้ผมก็ได้ครับ ผมเกรงใจครับ
-      </div>
-
+      <div class="examples-main main-text thai">ขอบคุณที่ช่วย <br>ไม่เป็นไร</div>
       <div class="controls">
-        <button type="button" onclick="speakMainText('row-target-vocab-2-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-target-vocab-2-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-target-vocab-2-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">mâi dtɔ̂ng sʉ́ʉ gaa-faae hâi pǒm gɔ̂ɔ dâi kráp, pǒm greeng-jai kráp</div>
-      <div class="support-text en-support">You do not need to buy coffee for me. I feel considerate/bad to trouble you.</div>
-    </details>
-  
-  </article>
-<article class="card text-block" id="row-target-vocab-3" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">🙇</span>
+      <button type="button" onclick="speakMainText('row-target-vocab-2-examples')">🔊</button>
+      <button type="button" onclick="togglePart('row-target-vocab-2-examples', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-target-vocab-2-examples', 'support')">EN</button>
     </div>
-
-    <div class="main-text thai">รบกวน</div>
-
+      <div class="ipa ipa-support">kɔ̀ɔp-kun tîi chûai <br>mâi-bpen-rai</div>
+      <div class="support-text en-support">Thank you for helping. <br>You're welcome.</div>
+    </details>
+  </article>
+  <article class="card text-block" id="row-target-vocab-3" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">🙋</span></div>
+    <div class="main-text thai">ขอรบกวนหน่อย</div>
     <div class="controls">
       <button type="button" onclick="speakMainText('row-target-vocab-3')">🔊</button>
       <button type="button" onclick="togglePart('row-target-vocab-3', 'ipa')">IPA</button>
       <button type="button" onclick="togglePart('row-target-vocab-3', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">róp-guan</div>
-    <div class="support-text en-support">To disturb / To bother / (Polite starter) Excuse me to bother you</div>
-
-    
+    <div class="ipa ipa-support">kɔ̌ɔ róp-guan nɔ̀i</div>
+    <div class="support-text en-support">Sorry to bother you. / Excuse me. (róp-guan = to bother)</div>
     <details class="examples" id="row-target-vocab-3-examples" data-tts-lang="th-TH">
       <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        ขอรบกวนหน่อยนะคะ ห้องสมุดคณะไปทางไหนคะ
-      </div>
-
+      <div class="examples-main main-text thai">ขอรบกวนหน่อย <br>ห้องน้ำอยู่ที่ไหน</div>
       <div class="controls">
-        <button type="button" onclick="speakMainText('row-target-vocab-3-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-target-vocab-3-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-target-vocab-3-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">khɔ̌ɔ róp-guan nɔ̀i ná ká, hâwng-sà-mùt ká-ná bpai thaang nǎi ká</div>
-      <div class="support-text en-support">May I trouble you for a moment? Which way is the faculty library?</div>
+      <button type="button" onclick="speakMainText('row-target-vocab-3-examples')">🔊</button>
+      <button type="button" onclick="togglePart('row-target-vocab-3-examples', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-target-vocab-3-examples', 'support')">EN</button>
+    </div>
+      <div class="ipa ipa-support">kɔ̌ɔ róp-guan nɔ̀i <br>hɔ̂ɔng-náam yùu tîi-nǎi</div>
+      <div class="support-text en-support">Sorry to bother you. <br>Where is the restroom?</div>
     </details>
-  
   </article>
 </section>
 
 <section class="section">
-  <div class="heading-block" id="section-บทสนทนา-ต้อนรับนักวิจัยที่คณะ" data-tts-lang="th-TH">
-    <h2 class="section-title">บทสนทนา: ต้อนรับนักวิจัยที่คณะ</h2>
+  <div class="heading-block" id="section-dialogue" data-tts-lang="th-TH">
+    <h2 class="section-title">บทสนทนา: ที่มหาลัย</h2>
     <div class="controls heading-controls">
-      <button type="button" onclick="speakMainText('section-บทสนทนา-ต้อนรับนักวิจัยที่คณะ')">🔊</button>
-      <button type="button" onclick="togglePart('section-บทสนทนา-ต้อนรับนักวิจัยที่คณะ', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('section-บทสนทนา-ต้อนรับนักวิจัยที่คณะ', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('section-dialogue')">🔊</button>
+      <button type="button" onclick="togglePart('section-dialogue', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('section-dialogue', 'support')">EN</button>
     </div>
-    <div class="ipa ipa-support">bòt-sǒn-tá-naa : dtɔ̂ɔn-ráp nák-wí-jai thîi ká-ná</div>
-    <div class="support-text en-support">Dialogue: Welcoming the Visiting Researcher at the Faculty</div>
+    <div class="ipa ipa-support">bòt-sǒn-tá-naa: tîi má-hǎa-lai</div>
+    <div class="support-text en-support">Dialogue: At the University</div>
   </div>
-  <article class="card text-block" id="row-dialogue-practice-1" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">👋</span>
-    </div>
-
-    <div class="main-text thai">Person A: สวัสดีค่ะ ยินดีต้อนรับสู่คณะนะคะ คุณเดินทางมาเหนื่อยไหมคะ</div>
-
+  <article class="card text-block staff-line" id="row-dialogue-1" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">👩</span></div>
+    <div class="main-text thai">พิม: สวัสดีค่ะ หิวไหมคะ</div>
     <div class="controls">
-      <button type="button" onclick="speakMainText('row-dialogue-practice-1')">🔊</button>
-      <button type="button" onclick="togglePart('row-dialogue-practice-1', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('row-dialogue-practice-1', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('row-dialogue-1')">🔊</button>
+      <button type="button" onclick="togglePart('row-dialogue-1', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-dialogue-1', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">Person A: sà-wàt-dii kâ, yin-dii dtɔ̂ɔn-ráp sùu ká-ná ná ká, khun dəən-taang maa nʉ̀ai mái ká</div>
-    <div class="support-text en-support">Person A: Hello! Welcome to the faculty. Was your commute tiring?</div>
-
-    
-    <details class="examples" id="row-dialogue-practice-1-examples" data-tts-lang="th-TH">
-      <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        เดินทางมาเหนื่อยไหมครับ
-      </div>
-
-      <div class="controls">
-        <button type="button" onclick="speakMainText('row-dialogue-practice-1-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-dialogue-practice-1-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-dialogue-practice-1-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">dəən-taang maa nʉ̀ai mái kráp</div>
-      <div class="support-text en-support">Was your travel tiring?</div>
-    </details>
-  
+    <div class="ipa ipa-support">pim: sà-wàt-dii kâ. hǐw mái ká</div>
+    <div class="support-text en-support">Pim: Hello. Are you hungry?</div>
   </article>
-<article class="card text-block" id="row-dialogue-practice-2" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">😊</span>
-    </div>
-
-    <div class="main-text thai">Person B: สวัสดีครับ ไม่เหนื่อยเลยครับ ดีใจที่ได้มาเจอทุกคนครับ</div>
-
+  <article class="card text-block customer-line" id="row-dialogue-2" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">👨</span></div>
+    <div class="main-text thai">ไบรอัน: หิวครับ แต่เกรงใจครับ</div>
     <div class="controls">
-      <button type="button" onclick="speakMainText('row-dialogue-practice-2')">🔊</button>
-      <button type="button" onclick="togglePart('row-dialogue-practice-2', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('row-dialogue-practice-2', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('row-dialogue-2')">🔊</button>
+      <button type="button" onclick="togglePart('row-dialogue-2', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-dialogue-2', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">Person B: sà-wàt-dii kráp, mâi nʉ̀ai ləəi kráp, dii-jai thîi dâi maa jəə túk-khon kráp</div>
-    <div class="support-text en-support">Person B: Hello! Not tired at all. I am glad to meet everyone.</div>
-
-    
-    <details class="examples" id="row-dialogue-practice-2-examples" data-tts-lang="th-TH">
-      <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        ดีใจที่ได้เจอกันครับ
-      </div>
-
-      <div class="controls">
-        <button type="button" onclick="speakMainText('row-dialogue-practice-2-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-dialogue-practice-2-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-dialogue-practice-2-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">dii-jai thîi dâi jəə gan kráp</div>
-      <div class="support-text en-support">Glad to meet you.</div>
-    </details>
-  
+    <div class="ipa ipa-support">brai-an: hǐw kráp, dtɛ̀ɛ greeng-jai kráp</div>
+    <div class="support-text en-support">Bryan: Yes, but I don't want to trouble you.</div>
   </article>
-<article class="card text-block" id="row-dialogue-practice-3" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">🥤</span>
-    </div>
-
-    <div class="main-text thai">Person A: หิวน้ำไหมคะ เค้กเอาน้ำเย็นหรือกาแฟมาให้ ดื่มอะไรดีคะ</div>
-
+  <article class="card text-block staff-line" id="row-dialogue-3" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">👩</span></div>
+    <div class="main-text thai">พิม: ไม่เป็นไรค่ะ <br>อยากกินข้าวผัดหรือก๋วยเตี๋ยวคะ</div>
     <div class="controls">
-      <button type="button" onclick="speakMainText('row-dialogue-practice-3')">🔊</button>
-      <button type="button" onclick="togglePart('row-dialogue-practice-3', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('row-dialogue-practice-3', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('row-dialogue-3')">🔊</button>
+      <button type="button" onclick="togglePart('row-dialogue-3', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-dialogue-3', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">Person A: hǐw náam mái ká, khéek ao náam-yen rʉ̌ʉ gaa-faae maa hâi, dʉ̀ʉm à-rai dii ká</div>
-    <div class="support-text en-support">Person A: Are you thirsty? Cake can get cold water or coffee for you. What would you like to drink?</div>
-
-    
-    <details class="examples" id="row-dialogue-practice-3-examples" data-tts-lang="th-TH">
-      <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        ขอน้ำเย็นแก้วหนึ่งครับ
-      </div>
-
-      <div class="controls">
-        <button type="button" onclick="speakMainText('row-dialogue-practice-3-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-dialogue-practice-3-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-dialogue-practice-3-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">khɔ̌ɔ náam-yen gâeo nʉ̀ng kráp</div>
-      <div class="support-text en-support">Can I have a glass of cold water?</div>
-    </details>
-  
+    <div class="ipa ipa-support">pim: mâi-bpen-rai kâ <br>yàak gin kâao-pàt rʉ̌ʉ gǔai-dtǐao ká</div>
+    <div class="support-text en-support">Pim: It's OK. <br>Do you want fried rice or noodles?</div>
   </article>
-<article class="card text-block" id="row-dialogue-practice-4" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">🙏</span>
-    </div>
-
-    <div class="main-text thai">Person B: ขอน้ำเย็นแก้วเดียวพอครับ เกรงใจจังครับ</div>
-
+  <article class="card text-block customer-line" id="row-dialogue-4" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">👨</span></div>
+    <div class="main-text thai">ไบรอัน: ขอข้าวผัดครับ <br>ไม่ใส่พริกครับ</div>
     <div class="controls">
-      <button type="button" onclick="speakMainText('row-dialogue-practice-4')">🔊</button>
-      <button type="button" onclick="togglePart('row-dialogue-practice-4', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('row-dialogue-practice-4', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('row-dialogue-4')">🔊</button>
+      <button type="button" onclick="togglePart('row-dialogue-4', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-dialogue-4', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">Person B: khɔ̌ɔ náam-yen gâeo diiao phɔɔ kráp, greeng-jai jang kráp</div>
-    <div class="support-text en-support">Person B: Just one glass of cold water is enough. I really feel bad to trouble you!</div>
-
-    
-    <details class="examples" id="row-dialogue-practice-4-examples" data-tts-lang="th-TH">
-      <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        เกรงใจทุกคนจริงๆ ครับ
-      </div>
-
-      <div class="controls">
-        <button type="button" onclick="speakMainText('row-dialogue-practice-4-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-dialogue-practice-4-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-dialogue-practice-4-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">greeng-jai túk-khon jing-jing kráp</div>
-      <div class="support-text en-support">I truly feel considerate/reluctant to trouble everyone.</div>
-    </details>
-  
+    <div class="ipa ipa-support">brai-an: kɔ̌ɔ kâao-pàt kráp <br>mâi sài prík kráp</div>
+    <div class="support-text en-support">Bryan: Fried rice, please. <br>No chillies.</div>
   </article>
-<article class="card text-block" id="row-dialogue-practice-5" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">✨</span>
-    </div>
-
-    <div class="main-text thai">Person A: ไม่เป็นไรเลยค่ะ สบายใจได้นะคะ คนที่นี่อยากดูแลคุณค่ะ</div>
-
+  <article class="card text-block staff-line" id="row-dialogue-5" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">👩</span></div>
+    <div class="main-text thai">พิม: น้ำเย็นด้วยไหมคะ</div>
     <div class="controls">
-      <button type="button" onclick="speakMainText('row-dialogue-practice-5')">🔊</button>
-      <button type="button" onclick="togglePart('row-dialogue-practice-5', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('row-dialogue-practice-5', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('row-dialogue-5')">🔊</button>
+      <button type="button" onclick="togglePart('row-dialogue-5', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-dialogue-5', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">Person A: mâi-bpen-rai ləəi kâ, sà-baai-jai dâi ná ká, khon thîi-nîi yàak duu-laae khun kâ</div>
-    <div class="support-text en-support">Person A: Not at all! Please make yourself comfortable. People here want to take care of you.</div>
-
-    
-    <details class="examples" id="row-dialogue-practice-5-examples" data-tts-lang="th-TH">
-      <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        ไม่เป็นไรเลยค่ะ สบายมากค่ะ
-      </div>
-
-      <div class="controls">
-        <button type="button" onclick="speakMainText('row-dialogue-practice-5-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-dialogue-practice-5-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-dialogue-practice-5-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">mâi-bpen-rai ləəi kâ, sà-baai mâak kâ</div>
-      <div class="support-text en-support">Not at all, it is very comfortable/easy.</div>
-    </details>
-  
+    <div class="ipa ipa-support">pim: náam-yen dûai mái ká</div>
+    <div class="support-text en-support">Pim: Cold water too?</div>
   </article>
-<article class="card text-block" id="row-dialogue-practice-6" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">🏢</span>
-    </div>
-
-    <div class="main-text thai">Person B: ขอบคุณมากครับ ตึกนี้สวยและน่าทำงานมากครับ</div>
-
+  <article class="card text-block customer-line" id="row-dialogue-6" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">👨</span></div>
+    <div class="main-text thai">ไบรอัน: ขอหนึ่งแก้วครับ <br>ขอบคุณครับ</div>
     <div class="controls">
-      <button type="button" onclick="speakMainText('row-dialogue-practice-6')">🔊</button>
-      <button type="button" onclick="togglePart('row-dialogue-practice-6', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('row-dialogue-practice-6', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('row-dialogue-6')">🔊</button>
+      <button type="button" onclick="togglePart('row-dialogue-6', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-dialogue-6', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">Person B: khɔ̀ɔp-khun mâak kráp, dtèuk níi sǔai lɛ́ nâa tam-ngaan mâak kráp</div>
-    <div class="support-text en-support">Person B: Thank you very much. This building is beautiful and very nice to work in.</div>
-
-    
-    <details class="examples" id="row-dialogue-practice-6-examples" data-tts-lang="th-TH">
-      <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        ห้องนี้น่าทำงานมากครับ
-      </div>
-
-      <div class="controls">
-        <button type="button" onclick="speakMainText('row-dialogue-practice-6-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-dialogue-practice-6-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-dialogue-practice-6-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">hâwng níi nâa tam-ngaan mâak kráp</div>
-      <div class="support-text en-support">This room is very nice to work in.</div>
-    </details>
-  
+    <div class="ipa ipa-support">brai-an: kɔ̌ɔ nʉ̀ng gɛ̂ɛo kráp <br>kɔ̀ɔp-kun kráp</div>
+    <div class="support-text en-support">Bryan: One glass, please. <br>Thank you.</div>
   </article>
-<article class="card text-block" id="row-dialogue-practice-7" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">🚪</span>
-    </div>
-
-    <div class="main-text thai">Person A: ห้องทำงานวิจัยของคุณอยู่ตรงนี้นะคะ อยากได้อะไรเพิ่มบอกได้เลยค่ะ</div>
-
+  <article class="card text-block customer-line" id="row-dialogue-7" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">👨</span></div>
+    <div class="main-text thai">ไบรอัน: ขอรบกวนหน่อยครับ <br>ห้องสมุดอยู่ที่ไหนครับ</div>
     <div class="controls">
-      <button type="button" onclick="speakMainText('row-dialogue-practice-7')">🔊</button>
-      <button type="button" onclick="togglePart('row-dialogue-practice-7', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('row-dialogue-practice-7', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('row-dialogue-7')">🔊</button>
+      <button type="button" onclick="togglePart('row-dialogue-7', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-dialogue-7', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">Person A: hâwng tam-ngaan wí-jai kɔ̌ɔng khun yùu dtrong-níi ná ká, yàak dâi à-rai phə̂əm bɔ̀ɔk dâi ləəi kâ</div>
-    <div class="support-text en-support">Person A: Your research office is right here. If you want anything more, you can tell me right away.</div>
-
-    
-    <details class="examples" id="row-dialogue-practice-7-examples" data-tts-lang="th-TH">
-      <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        มีอะไรให้ช่วยบอกได้นะคะ
-      </div>
-
-      <div class="controls">
-        <button type="button" onclick="speakMainText('row-dialogue-practice-7-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-dialogue-practice-7-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-dialogue-practice-7-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">mii à-rai hâi chûai bɔ̀ɔk dâi ná ká</div>
-      <div class="support-text en-support">If there is anything I can help with, let me know.</div>
-    </details>
-  
+    <div class="ipa ipa-support">brai-an: kɔ̌ɔ róp-guan nɔ̀i kráp <br>hɔ̂ɔng-sà-mùt yùu tîi-nǎi kráp</div>
+    <div class="support-text en-support">Bryan: Sorry to bother you. <br>Where is the library?</div>
   </article>
-<article class="card text-block" id="row-dialogue-practice-8" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">📚</span>
-    </div>
-
-    <div class="main-text thai">Person B: ขอรบกวนถามหน่อยครับ ห้องสมุดของคณะไปทางไหนครับ</div>
-
+  <article class="card text-block staff-line" id="row-dialogue-8" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">👩</span></div>
+    <div class="main-text thai">พิม: เดินตรงไป แล้วเลี้ยวซ้ายค่ะ</div>
     <div class="controls">
-      <button type="button" onclick="speakMainText('row-dialogue-practice-8')">🔊</button>
-      <button type="button" onclick="togglePart('row-dialogue-practice-8', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('row-dialogue-practice-8', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('row-dialogue-8')">🔊</button>
+      <button type="button" onclick="togglePart('row-dialogue-8', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-dialogue-8', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">Person B: khɔ̌ɔ róp-guan tǎam nɔ̀i kráp, hâwng-sà-mùt kɔ̌ɔng ká-ná bpai thaang nǎi kráp</div>
-    <div class="support-text en-support">Person B: Excuse me to bother you, which way is the faculty library?</div>
-
-    
-    <details class="examples" id="row-dialogue-practice-8-examples" data-tts-lang="th-TH">
-      <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        ขอรบกวนถามทางหน่อยครับ
-      </div>
-
-      <div class="controls">
-        <button type="button" onclick="speakMainText('row-dialogue-practice-8-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-dialogue-practice-8-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-dialogue-practice-8-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">khɔ̌ɔ róp-guan tǎam thaang nɔ̀i kráp</div>
-      <div class="support-text en-support">Excuse me to bother you asking for directions.</div>
-    </details>
-  
+    <div class="ipa ipa-support">pim: dəən dtrong bpai, lɛ́ɛw líao sáai kâ</div>
+    <div class="support-text en-support">Pim: Walk straight, then turn left.</div>
   </article>
-<article class="card text-block" id="row-dialogue-practice-9" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">🚶</span>
-    </div>
-
-    <div class="main-text thai">Person A: ไม่รบกวนเลยค่ะ เดินตรงไปแล้วเลี้ยวซ้ายก็ถึงแล้วค่ะ</div>
-
+  <article class="card text-block customer-line" id="row-dialogue-9" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">👨</span></div>
+    <div class="main-text thai">ไบรอัน: ไกลไหมครับ</div>
     <div class="controls">
-      <button type="button" onclick="speakMainText('row-dialogue-practice-9')">🔊</button>
-      <button type="button" onclick="togglePart('row-dialogue-practice-9', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('row-dialogue-practice-9', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('row-dialogue-9')">🔊</button>
+      <button type="button" onclick="togglePart('row-dialogue-9', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-dialogue-9', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">Person A: mâi róp-guan ləəi kâ, dəən dtrong bpai lɛ́ɛo líaw sáai gɔ̂ɔ tʉ̌ng lɛ́ɛw kâ</div>
-    <div class="support-text en-support">Person A: No trouble at all! Walk straight and turn left, then you have arrived.</div>
-
-    
-    <details class="examples" id="row-dialogue-practice-9-examples" data-tts-lang="th-TH">
-      <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        เดินตรงไปแล้วเลี้ยวขวาค่ะ
-      </div>
-
-      <div class="controls">
-        <button type="button" onclick="speakMainText('row-dialogue-practice-9-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-dialogue-practice-9-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-dialogue-practice-9-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">dəən dtrong bpai lɛ́ɛo líaw khwǎa kâ</div>
-      <div class="support-text en-support">Walk straight and turn right.</div>
-    </details>
-  
+    <div class="ipa ipa-support">brai-an: glai mái kráp</div>
+    <div class="support-text en-support">Bryan: Is it far?</div>
   </article>
-<article class="card text-block" id="row-dialogue-practice-10" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">🧭</span>
-    </div>
-
-    <div class="main-text thai">Person B: ขอบคุณที่ช่วยนะครับ ผมยังไม่ค่อยรู้ทางในตึกครับ</div>
-
+  <article class="card text-block staff-line" id="row-dialogue-10" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">👩</span></div>
+    <div class="main-text thai">พิม: ไม่ไกลค่ะ ประมาณ 5 นาที</div>
     <div class="controls">
-      <button type="button" onclick="speakMainText('row-dialogue-practice-10')">🔊</button>
-      <button type="button" onclick="togglePart('row-dialogue-practice-10', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('row-dialogue-practice-10', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('row-dialogue-10')">🔊</button>
+      <button type="button" onclick="togglePart('row-dialogue-10', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-dialogue-10', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">Person B: khɔ̀ɔp-khun thîi chûai ná kráp, pǒm yang mâi-khɔ̂i róo thaang nai dtèuk kráp</div>
-    <div class="support-text en-support">Person B: Thank you for helping. I still do not know my way around the building very well.</div>
-
-    
-    <details class="examples" id="row-dialogue-practice-10-examples" data-tts-lang="th-TH">
-      <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        ขอบคุณที่ช่วยบอกทางครับ
-      </div>
-
-      <div class="controls">
-        <button type="button" onclick="speakMainText('row-dialogue-practice-10-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-dialogue-practice-10-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-dialogue-practice-10-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">khɔ̀ɔp-khun thîi chûai bɔ̀ɔk thaang kráp</div>
-      <div class="support-text en-support">Thank you for helping show the way.</div>
-    </details>
-  
+    <div class="ipa ipa-support">pim: mâi glai kâ. bprà-maan hâa naa-tii</div>
+    <div class="support-text en-support">Pim: Not far. About 5 minutes.</div>
   </article>
-<article class="card text-block" id="row-dialogue-practice-11" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">🤝</span>
-    </div>
-
-    <div class="main-text thai">Person A: ไม่เป็นไรค่ะ รบกวนเค้กได้ตลอดเวลาเลยนะคะ</div>
-
+  <article class="card text-block customer-line" id="row-dialogue-11" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">👨</span></div>
+    <div class="main-text thai">ไบรอัน: ขอบคุณที่ช่วยครับ</div>
     <div class="controls">
-      <button type="button" onclick="speakMainText('row-dialogue-practice-11')">🔊</button>
-      <button type="button" onclick="togglePart('row-dialogue-practice-11', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('row-dialogue-practice-11', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('row-dialogue-11')">🔊</button>
+      <button type="button" onclick="togglePart('row-dialogue-11', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-dialogue-11', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">Person A: mâi-bpen-rai kâ, róp-guan khéek dâi dtlɔ̀ɔt wee-laa ləəi ná ká</div>
-    <div class="support-text en-support">Person A: You are welcome! You can bother Cake anytime at all.</div>
-
-    
-    <details class="examples" id="row-dialogue-practice-11-examples" data-tts-lang="th-TH">
-      <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        ถามเค้กได้ตลอดเวลานะคะ
-      </div>
-
-      <div class="controls">
-        <button type="button" onclick="speakMainText('row-dialogue-practice-11-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-dialogue-practice-11-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-dialogue-practice-11-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">tǎam khéek dâi dtlɔ̀ɔt wee-laa ná ká</div>
-      <div class="support-text en-support">You can ask Cake anytime.</div>
-    </details>
-  
+    <div class="ipa ipa-support">brai-an: kɔ̀ɔp-kun tîi chûai kráp</div>
+    <div class="support-text en-support">Bryan: Thank you for helping.</div>
   </article>
-<article class="card text-block" id="row-dialogue-practice-12" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">🥰</span>
-    </div>
-
-    <div class="main-text thai">Person B: ทุกคนใจดีมาก เกรงใจจริงๆ ครับ</div>
-
+  <article class="card text-block staff-line" id="row-dialogue-12" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">👩</span></div>
+    <div class="main-text thai">พิม: ไม่เป็นไรค่ะ</div>
     <div class="controls">
-      <button type="button" onclick="speakMainText('row-dialogue-practice-12')">🔊</button>
-      <button type="button" onclick="togglePart('row-dialogue-practice-12', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('row-dialogue-practice-12', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('row-dialogue-12')">🔊</button>
+      <button type="button" onclick="togglePart('row-dialogue-12', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-dialogue-12', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">Person B: túk-khon jai-dii mâak, greeng-jai jing-jing kráp</div>
-    <div class="support-text en-support">Person B: Everyone is so kind. I am really considerate of your kindness!</div>
-
-    
-    <details class="examples" id="row-dialogue-practice-12-examples" data-tts-lang="th-TH">
-      <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        ทุกคนใจดีมากครับ
-      </div>
-
-      <div class="controls">
-        <button type="button" onclick="speakMainText('row-dialogue-practice-12-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-dialogue-practice-12-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-dialogue-practice-12-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">túk-khon jai-dii mâak kráp</div>
-      <div class="support-text en-support">Everyone is very kind.</div>
-    </details>
-  
+    <div class="ipa ipa-support">pim: mâi-bpen-rai kâ</div>
+    <div class="support-text en-support">Pim: You're welcome.</div>
   </article>
 </section>
 
 <section class="section">
-  <div class="heading-block" id="section-คําถามความเข้าใจ" data-tts-lang="th-TH">
-    <h2 class="section-title">คำถามความเข้าใจ</h2>
+  <div class="heading-block" id="section-comprehension" data-tts-lang="th-TH">
+    <h2 class="section-title">คำถามจากบทสนทนา</h2>
     <div class="controls heading-controls">
-      <button type="button" onclick="speakMainText('section-คําถามความเข้าใจ')">🔊</button>
-      <button type="button" onclick="togglePart('section-คําถามความเข้าใจ', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('section-คําถามความเข้าใจ', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('section-comprehension')">🔊</button>
+      <button type="button" onclick="togglePart('section-comprehension', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('section-comprehension', 'support')">EN</button>
     </div>
-    <div class="ipa ipa-support">kham-tǎam khwaam-khâo-jai</div>
-    <div class="support-text en-support">Comprehension Questions</div>
+    <div class="ipa ipa-support">kam-tǎam jàak bòt-sǒn-tá-naa</div>
+    <div class="support-text en-support">Questions About the Dialogue</div>
   </div>
-  <article class="card text-block" id="row-comprehension-check-1" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">🥤</span>
-    </div>
-
-    <div class="main-text thai">Person A อยากเอาน้ำอะไรมาให้ Person B ดื่มคะ</div>
-
+  <article class="card text-block" id="row-comprehension-1" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">🍚</span></div>
+    <div class="main-text thai">ไบรอันกินอะไรคะ</div>
     <div class="controls">
-      <button type="button" onclick="speakMainText('row-comprehension-check-1')">🔊</button>
-      <button type="button" onclick="togglePart('row-comprehension-check-1', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('row-comprehension-check-1', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('row-comprehension-1')">🔊</button>
+      <button type="button" onclick="togglePart('row-comprehension-1', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-comprehension-1', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">Person A yàak ao náam à-rai maa hâi Person B dʉ̀ʉm ká</div>
-    <div class="support-text en-support">What drinks does Person A want to bring for Person B? (Expected: น้ำเย็น หรือ กาแฟ / Cold water or coffee)</div>
-
-    
-    <details class="examples" id="row-comprehension-check-1-examples" data-tts-lang="th-TH">
+    <div class="ipa ipa-support">brai-an gin à-rai ká</div>
+    <div class="support-text en-support">What does Bryan eat?</div>
+    <details class="examples" id="row-comprehension-1-examples" data-tts-lang="th-TH">
       <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        Person A อยากเอาน้ำเย็นหรือกาแฟมาให้ครับ
-      </div>
-
+      <div class="examples-main main-text thai">ข้าวผัด ไม่ใส่พริก</div>
       <div class="controls">
-        <button type="button" onclick="speakMainText('row-comprehension-check-1-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-comprehension-check-1-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-comprehension-check-1-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">Person A yàak ao náam-yen rʉ̌ʉ gaa-faae maa hâi kráp</div>
-      <div class="support-text en-support">Person A wants to bring cold water or coffee.</div>
+      <button type="button" onclick="speakMainText('row-comprehension-1-examples')">🔊</button>
+      <button type="button" onclick="togglePart('row-comprehension-1-examples', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-comprehension-1-examples', 'support')">EN</button>
+    </div>
+      <div class="ipa ipa-support">kâao-pàt, mâi sài prík</div>
+      <div class="support-text en-support">Fried rice, no chillies.</div>
     </details>
-  
   </article>
-<article class="card text-block" id="row-comprehension-check-2" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">🤔</span>
-    </div>
-
-    <div class="main-text thai">ทำไม Person B พูดว่า เกรงใจ คะ</div>
-
+  <article class="card text-block" id="row-comprehension-2" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">📚</span></div>
+    <div class="main-text thai">ห้องสมุดไกลไหมคะ</div>
     <div class="controls">
-      <button type="button" onclick="speakMainText('row-comprehension-check-2')">🔊</button>
-      <button type="button" onclick="togglePart('row-comprehension-check-2', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('row-comprehension-check-2', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('row-comprehension-2')">🔊</button>
+      <button type="button" onclick="togglePart('row-comprehension-2', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-comprehension-2', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">tam-mai Person B pûut wâa &#39;greeng-jai&#39; ká</div>
-    <div class="support-text en-support">Why does Person B say &#39;greeng-jai&#39;? (Expected: เพราะทุกคนใจดีและอยากดูแล / Because everyone is kind and wants to look after him)</div>
-
-    
-    <details class="examples" id="row-comprehension-check-2-examples" data-tts-lang="th-TH">
+    <div class="ipa ipa-support">hɔ̂ɔng-sà-mùt glai mái ká</div>
+    <div class="support-text en-support">Is the library far?</div>
+    <details class="examples" id="row-comprehension-2-examples" data-tts-lang="th-TH">
       <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        เพราะคนไทยใจดีและอยากช่วยดูแลครับ
-      </div>
-
+      <div class="examples-main main-text thai">ไม่ไกล ประมาณ 5 นาที</div>
       <div class="controls">
-        <button type="button" onclick="speakMainText('row-comprehension-check-2-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-comprehension-check-2-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-comprehension-check-2-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">phrɔ́ khon-thai jai-dii lɛ́ yàak chûai duu-laae kráp</div>
-      <div class="support-text en-support">Because Thai people are kind and want to help take care of him.</div>
+      <button type="button" onclick="speakMainText('row-comprehension-2-examples')">🔊</button>
+      <button type="button" onclick="togglePart('row-comprehension-2-examples', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-comprehension-2-examples', 'support')">EN</button>
+    </div>
+      <div class="ipa ipa-support">mâi glai, bprà-maan hâa naa-tii</div>
+      <div class="support-text en-support">Not far. About 5 minutes.</div>
     </details>
-  
   </article>
-<article class="card text-block" id="row-comprehension-check-3" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">📚</span>
-    </div>
-
-    <div class="main-text thai">Person B ขอรบกวนถามทางไปที่ไหนในคณะคะ</div>
-
+  <article class="card text-block" id="row-comprehension-3" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">⬅️</span></div>
+    <div class="main-text thai">ไปห้องสมุดยังไงคะ</div>
     <div class="controls">
-      <button type="button" onclick="speakMainText('row-comprehension-check-3')">🔊</button>
-      <button type="button" onclick="togglePart('row-comprehension-check-3', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('row-comprehension-check-3', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('row-comprehension-3')">🔊</button>
+      <button type="button" onclick="togglePart('row-comprehension-3', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-comprehension-3', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">Person B khɔ̌ɔ róp-guan tǎam thaang bpai thîi-nǎi nai ká-ná ká</div>
-    <div class="support-text en-support">Where does Person B excuse himself to ask the way to in the faculty? (Expected: ห้องสมุด / The library)</div>
-
-    
-    <details class="examples" id="row-comprehension-check-3-examples" data-tts-lang="th-TH">
+    <div class="ipa ipa-support">bpai hɔ̂ɔng-sà-mùt yang-ngai ká</div>
+    <div class="support-text en-support">How do you get to the library?</div>
+    <details class="examples" id="row-comprehension-3-examples" data-tts-lang="th-TH">
       <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        Person B ถามทางไปห้องสมุดครับ
-      </div>
-
+      <div class="examples-main main-text thai">เดินตรงไป แล้วเลี้ยวซ้าย</div>
       <div class="controls">
-        <button type="button" onclick="speakMainText('row-comprehension-check-3-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-comprehension-check-3-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-comprehension-check-3-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">Person B tǎam thaang bpai hâwng-sà-mùt kráp</div>
-      <div class="support-text en-support">Person B asks the way to the library.</div>
+      <button type="button" onclick="speakMainText('row-comprehension-3-examples')">🔊</button>
+      <button type="button" onclick="togglePart('row-comprehension-3-examples', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-comprehension-3-examples', 'support')">EN</button>
+    </div>
+      <div class="ipa ipa-support">dəən dtrong bpai, lɛ́ɛw líao sáai</div>
+      <div class="support-text en-support">Walk straight, then turn left.</div>
     </details>
-  
   </article>
 </section>
 
 <section class="section">
-  <div class="heading-block" id="section-ชวนคุย-วัฒนธรรมความเกรงใจ" data-tts-lang="th-TH">
-    <h2 class="section-title">ชวนคุย: วัฒนธรรมความเกรงใจ</h2>
+  <div class="heading-block" id="section-practice" data-tts-lang="th-TH">
+    <h2 class="section-title">ฝึกใช้คำใหม่</h2>
     <div class="controls heading-controls">
-      <button type="button" onclick="speakMainText('section-ชวนคุย-วัฒนธรรมความเกรงใจ')">🔊</button>
-      <button type="button" onclick="togglePart('section-ชวนคุย-วัฒนธรรมความเกรงใจ', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('section-ชวนคุย-วัฒนธรรมความเกรงใจ', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('section-practice')">🔊</button>
+      <button type="button" onclick="togglePart('section-practice', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('section-practice', 'support')">EN</button>
     </div>
-    <div class="ipa ipa-support">chuan khui : wát-tá-ná-tam khwaam-greeng-jai</div>
-    <div class="support-text en-support">Discussion: The Culture of Greeng-jai</div>
+    <div class="ipa ipa-support">fʉ̀k chái kam mài</div>
+    <div class="support-text en-support">Use the New Words</div>
   </div>
-  <article class="card text-block" id="row-discussion-politeness-1" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">🇺🇸</span>
-    </div>
-
-    <div class="main-text thai">ที่อเมริกา เวลาคนอื่นช่วยคุณ คุณรู้สึก เกรงใจ เหมือนคนไทยไหมคะ</div>
-
+  <article class="card text-block" id="row-practice-choose" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">👆</span></div>
+    <div class="main-text thai">คุณพูดว่าอะไรคะ</div>
     <div class="controls">
-      <button type="button" onclick="speakMainText('row-discussion-politeness-1')">🔊</button>
-      <button type="button" onclick="togglePart('row-discussion-politeness-1', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('row-discussion-politeness-1', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('row-practice-choose')">🔊</button>
+      <button type="button" onclick="togglePart('row-practice-choose', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-practice-choose', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">thîi à-mee-rí-gaa wee-laa khon-ʉ̀ʉn chûai khun, khun rúu-sʉ̀k &#39;greeng-jai&#39; mʉ̌an khon thai mái ká</div>
-    <div class="support-text en-support">In America, when others help you, do you feel &#39;greeng-jai&#39; like Thai people?</div>
-
-    
-    <details class="examples" id="row-discussion-politeness-1-examples" data-tts-lang="th-TH">
-      <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        รู้สึกเหมือนกันครับ แต่คนไทยพูดเกรงใจบ่อยกว่าครับ
-      </div>
-
-      <div class="controls">
-        <button type="button" onclick="speakMainText('row-discussion-politeness-1-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-discussion-politeness-1-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-discussion-politeness-1-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">rúu-sʉ̀k mʉ̌an gan kráp, dtɛ̀ɛ khon-thai pûut greeng-jai bɔ̀i gwàa kráp</div>
-      <div class="support-text en-support">I feel similarly, but Thai people say greeng-jai more often.</div>
-    </details>
-  
-  </article>
-<article class="card text-block" id="row-discussion-politeness-2" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">🍽️</span>
+    <div class="ipa ipa-support">kun pûut wâa à-rai ká</div>
+    <div class="support-text en-support">What do you say? Tap one.</div>
+    <div class="cq" data-full="ไม่เป็นไรครับ">
+      <div class="cq-q thai">1. พิมพูดว่า "ขอบคุณค่ะ"</div><div class="cq-ipa">pim pûut wâa "kɔ̀ɔp-kun kâ"</div><div class="cq-en">Pim says "Thank you."</div>
+      <div class="cq-opts"><button type="button" class="cq-opt" data-ok="0" onclick="pickOpt(this)">เกรงใจครับ<small>greeng-jai kráp</small></button><button type="button" class="cq-opt" data-ok="1" onclick="pickOpt(this)">ไม่เป็นไรครับ<small>mâi-bpen-rai kráp</small></button><button type="button" class="cq-opt" data-ok="0" onclick="pickOpt(this)">ขอรบกวนหน่อยครับ<small>kɔ̌ɔ róp-guan nɔ̀i kráp</small></button></div>
+      <button type="button" class="cq-say" hidden onclick="sayFull(this)">🔊</button> <span class="cq-r" aria-live="polite"></span>
     </div>
-
-    <div class="main-text thai">ถ้าเพื่อนที่มหาลัยชวนไปกินข้าว แต่คุณมีงานเยอะ คุณจะบอกเขายังไงคะ</div>
-
-    <div class="controls">
-      <button type="button" onclick="speakMainText('row-discussion-politeness-2')">🔊</button>
-      <button type="button" onclick="togglePart('row-discussion-politeness-2', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('row-discussion-politeness-2', 'support')">EN</button>
+    <div class="cq" data-full="ขอรบกวนหน่อยครับ">
+      <div class="cq-q thai">2. คุณอยากถามทาง</div><div class="cq-ipa">kun yàak tǎam taang</div><div class="cq-en">You want to ask the way.</div>
+      <div class="cq-opts"><button type="button" class="cq-opt" data-ok="0" onclick="pickOpt(this)">เกรงใจครับ<small>greeng-jai kráp</small></button><button type="button" class="cq-opt" data-ok="0" onclick="pickOpt(this)">ไม่เป็นไรครับ<small>mâi-bpen-rai kráp</small></button><button type="button" class="cq-opt" data-ok="1" onclick="pickOpt(this)">ขอรบกวนหน่อยครับ<small>kɔ̌ɔ róp-guan nɔ̀i kráp</small></button></div>
+      <button type="button" class="cq-say" hidden onclick="sayFull(this)">🔊</button> <span class="cq-r" aria-live="polite"></span>
     </div>
-
-    <div class="ipa ipa-support">tâa pʉ̂an thîi má-hǎa-lai chuan bpai gin khâao, dtɛ̀ɛ khun mii ngaan yə́, khun jà bɔ̀ɔk khǎo yang-ngai ká</div>
-    <div class="support-text en-support">If a friend at university invites you to eat, but you have a lot of work, how will you tell them?</div>
-
-    
-    <details class="examples" id="row-discussion-politeness-2-examples" data-tts-lang="th-TH">
-      <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        อยากไปครับ แต่เกรงใจ วันนี้มีงานเยอะมากครับ
-      </div>
-
-      <div class="controls">
-        <button type="button" onclick="speakMainText('row-discussion-politeness-2-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-discussion-politeness-2-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-discussion-politeness-2-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">yàak bpai kráp, dtɛ̀ɛ greeng-jai, wan-níi mii ngaan yə́ mâak kráp</div>
-      <div class="support-text en-support">I want to go, but I feel bad to decline; today I have a lot of work.</div>
-    </details>
-  
-  </article>
-<article class="card text-block" id="row-discussion-politeness-3" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">✨</span>
+    <div class="cq" data-full="เกรงใจครับ">
+      <div class="cq-q thai">3. พิมซื้ออาหารมาเยอะมาก</div><div class="cq-ipa">pim sʉ́ʉ aa-hǎan maa yə́ mâak</div><div class="cq-en">Pim bought you a lot of food.</div>
+      <div class="cq-opts"><button type="button" class="cq-opt" data-ok="1" onclick="pickOpt(this)">เกรงใจครับ<small>greeng-jai kráp</small></button><button type="button" class="cq-opt" data-ok="0" onclick="pickOpt(this)">ไม่เป็นไรครับ<small>mâi-bpen-rai kráp</small></button><button type="button" class="cq-opt" data-ok="0" onclick="pickOpt(this)">ขอรบกวนหน่อยครับ<small>kɔ̌ɔ róp-guan nɔ̀i kráp</small></button></div>
+      <button type="button" class="cq-say" hidden onclick="sayFull(this)">🔊</button> <span class="cq-r" aria-live="polite"></span>
     </div>
-
-    <div class="main-text thai">เวลาอยากขอความช่วยเหลือจากเพื่อนร่วมงาน คำว่า ขอรบกวน ฟังดูสุภาพดีไหมคะ</div>
-
-    <div class="controls">
-      <button type="button" onclick="speakMainText('row-discussion-politeness-3')">🔊</button>
-      <button type="button" onclick="togglePart('row-discussion-politeness-3', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('row-discussion-politeness-3', 'support')">EN</button>
+    <div class="cq" data-full="ขอรบกวนหน่อยครับ">
+      <div class="cq-q thai">4. พิมไม่ว่าง แต่คุณอยากถาม</div><div class="cq-ipa">pim mâi wâang, dtɛ̀ɛ kun yàak tǎam</div><div class="cq-en">Pim isn't free, but you want to ask something.</div>
+      <div class="cq-opts"><button type="button" class="cq-opt" data-ok="0" onclick="pickOpt(this)">เกรงใจครับ<small>greeng-jai kráp</small></button><button type="button" class="cq-opt" data-ok="0" onclick="pickOpt(this)">ไม่เป็นไรครับ<small>mâi-bpen-rai kráp</small></button><button type="button" class="cq-opt" data-ok="1" onclick="pickOpt(this)">ขอรบกวนหน่อยครับ<small>kɔ̌ɔ róp-guan nɔ̀i kráp</small></button></div>
+      <button type="button" class="cq-say" hidden onclick="sayFull(this)">🔊</button> <span class="cq-r" aria-live="polite"></span>
     </div>
-
-    <div class="ipa ipa-support">wee-laa yàak khɔ̌ɔ khwaam-chûai-lʉ̌a jàak pʉ̂an-rûam-ngaan, kham wâa &#39;khɔ̌ɔ róp-guan&#39; fang duu sù-pâap dii mái ká</div>
-    <div class="support-text en-support">When you want to ask for help from colleagues, does the phrase &#39;khɔ̌ɔ róp-guan&#39; sound polite?</div>
-
-    
-    <details class="examples" id="row-discussion-politeness-3-examples" data-tts-lang="th-TH">
-      <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        ฟังดูสุภาพมากครับ ผมจะใช้พูดที่มหาลัยครับ
-      </div>
-
-      <div class="controls">
-        <button type="button" onclick="speakMainText('row-discussion-politeness-3-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-discussion-politeness-3-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-discussion-politeness-3-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">fang duu sù-pâap mâak kráp, pǒm jà chái pûut thîi má-hǎa-lai kráp</div>
-      <div class="support-text en-support">It sounds very polite. I will use it to speak at the university.</div>
-    </details>
-  
   </article>
 </section>
 
 <section class="section">
-  <div class="heading-block" id="section-ฝึกพูด-จําลองสถานการณ์ในมหาวิทยาลัย" data-tts-lang="th-TH">
-    <h2 class="section-title">ฝึกพูด: จำลองสถานการณ์ในมหาวิทยาลัย</h2>
+  <div class="heading-block" id="section-discussion" data-tts-lang="th-TH">
+    <h2 class="section-title">คุยกัน</h2>
     <div class="controls heading-controls">
-      <button type="button" onclick="speakMainText('section-ฝึกพูด-จําลองสถานการณ์ในมหาวิทยาลัย')">🔊</button>
-      <button type="button" onclick="togglePart('section-ฝึกพูด-จําลองสถานการณ์ในมหาวิทยาลัย', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('section-ฝึกพูด-จําลองสถานการณ์ในมหาวิทยาลัย', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('section-discussion')">🔊</button>
+      <button type="button" onclick="togglePart('section-discussion', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('section-discussion', 'support')">EN</button>
     </div>
-    <div class="ipa ipa-support">fʉ̀k pûut : jam-lɔɔng sà-tǎa-ná-gaan nai má-hǎa-wít-thá-yaa-lai</div>
-    <div class="support-text en-support">Speaking Tasks: University Scenarios</div>
+    <div class="ipa ipa-support">kui gan</div>
+    <div class="support-text en-support">Let's Talk</div>
   </div>
-  <article class="card text-block" id="row-speaking-tasks-1" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">🧁</span>
-    </div>
-
-    <div class="main-text thai">สถานการณ์ที่ 1: เพื่อนร่วมงานซื้อขนมมาให้ที่โต๊ะทำงาน ลองพูดขอบคุณและแสดงความ เกรงใจ ค่ะ</div>
-
+  <article class="card text-block" id="row-discussion-1" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">🇺🇸</span></div>
+    <div class="main-text thai">ที่อเมริกา คนเกรงใจไหมคะ</div>
     <div class="controls">
-      <button type="button" onclick="speakMainText('row-speaking-tasks-1')">🔊</button>
-      <button type="button" onclick="togglePart('row-speaking-tasks-1', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('row-speaking-tasks-1', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('row-discussion-1')">🔊</button>
+      <button type="button" onclick="togglePart('row-discussion-1', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-discussion-1', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">sà-tǎa-ná-gaan thîi nʉ̀ng : pʉ̂an-rûam-ngaan sʉ́ʉ kà-nǒm maa hâi thîi dtó tam-ngaan, lɔɔng pûut khɔ̀ɔp-khun lɛ́ sà-daeng khwaam &#39;greeng-jai&#39; kâ</div>
-    <div class="support-text en-support">Scenario 1: A colleague buys snacks for your desk. Practice thanking them and expressing &#39;greeng-jai&#39;.</div>
-
-    
-    <details class="examples" id="row-speaking-tasks-1-examples" data-tts-lang="th-TH">
+    <div class="ipa ipa-support">tîi à-mee-rí-gaa, kon greeng-jai mái ká</div>
+    <div class="support-text en-support">In America, do people feel greeng-jai?</div>
+    <details class="examples" id="row-discussion-1-examples" data-tts-lang="th-TH">
       <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        ขอบคุณมากครับ เกรงใจคุณจังครับ คราวหน้าไม่ต้องซื้อมาก็ได้ครับ
-      </div>
-
+      <div class="examples-main main-text thai">บางครั้ง <br>แต่คนไทยเกรงใจมากกว่า</div>
       <div class="controls">
-        <button type="button" onclick="speakMainText('row-speaking-tasks-1-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-speaking-tasks-1-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-speaking-tasks-1-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">khɔ̀ɔp-khun mâak kráp, greeng-jai khun jang kráp, khraao-nâa mâi dtɔ̂ng sʉ́ʉ maa gɔ̂ɔ dâi kráp</div>
-      <div class="support-text en-support">Thank you very much! I really feel considerate. Next time you do not need to buy anything.</div>
+      <button type="button" onclick="speakMainText('row-discussion-1-examples')">🔊</button>
+      <button type="button" onclick="togglePart('row-discussion-1-examples', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-discussion-1-examples', 'support')">EN</button>
+    </div>
+      <div class="ipa ipa-support">baang-kráng <br>dtɛ̀ɛ kon tai greeng-jai mâak gwàa</div>
+      <div class="support-text en-support">Sometimes, <br>but Thai people feel it more.</div>
     </details>
-  
   </article>
-<article class="card text-block" id="row-speaking-tasks-2" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">📓</span>
-    </div>
-
-    <div class="main-text thai">สถานการณ์ที่ 2: อยากหาสมุดโน้ตในห้องวิจัย ลองพูดขอความช่วยเหลือโดยใช้คำว่า ขอรบกวน ค่ะ</div>
-
+  <article class="card text-block" id="row-discussion-2" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">🙇</span></div>
+    <div class="main-text thai">คุณเกรงใจเค้กไหมคะ</div>
     <div class="controls">
-      <button type="button" onclick="speakMainText('row-speaking-tasks-2')">🔊</button>
-      <button type="button" onclick="togglePart('row-speaking-tasks-2', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('row-speaking-tasks-2', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('row-discussion-2')">🔊</button>
+      <button type="button" onclick="togglePart('row-discussion-2', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-discussion-2', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">sà-tǎa-ná-gaan thîi sɔ̌ɔng : yàak hǎa sà-mùt nóot nai hâwng wí-jai, lɔɔng pûut khɔ̌ɔ khwaam-chûai-lʉ̌a dooi chái kham wâa &#39;khɔ̌ɔ róp-guan&#39; kâ</div>
-    <div class="support-text en-support">Scenario 2: You want to find notebooks in the research room. Practice asking for help using &#39;khɔ̌ɔ róp-guan&#39;.</div>
-
-    
-    <details class="examples" id="row-speaking-tasks-2-examples" data-tts-lang="th-TH">
+    <div class="ipa ipa-support">kun greeng-jai kéek mái ká</div>
+    <div class="support-text en-support">Do you feel greeng-jai with Cake?</div>
+    <details class="examples" id="row-discussion-2-examples" data-tts-lang="th-TH">
       <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        ขอรบกวนหน่อยครับ มีสมุดในห้องนี้ไหมครับ
-      </div>
-
+      <div class="examples-main main-text thai">เกรงใจ เค้กช่วยเยอะ</div>
       <div class="controls">
-        <button type="button" onclick="speakMainText('row-speaking-tasks-2-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-speaking-tasks-2-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-speaking-tasks-2-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">khɔ̌ɔ róp-guan nɔ̀i kráp, mii sà-mùt nai hâwng níi mái kráp</div>
-      <div class="support-text en-support">Excuse me to trouble you, are there notebooks in this room?</div>
+      <button type="button" onclick="speakMainText('row-discussion-2-examples')">🔊</button>
+      <button type="button" onclick="togglePart('row-discussion-2-examples', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-discussion-2-examples', 'support')">EN</button>
+    </div>
+      <div class="ipa ipa-support">greeng-jai, kéek chûai yə́</div>
+      <div class="support-text en-support">Yes. Cake helps a lot.</div>
     </details>
-  
   </article>
-<article class="card text-block" id="row-speaking-tasks-3" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">🤝</span>
-    </div>
-
-    <div class="main-text thai">สถานการณ์ที่ 3: เจ้าหน้าที่ขอโทษที่ทำงานช้า ลองพูดตอบกลับอย่างสุภาพว่า ไม่เป็นไร ค่ะ</div>
-
+  <article class="card text-block" id="row-discussion-3" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">✈️</span></div>
+    <div class="main-text thai">ถ้ามาเมืองไทย <br>อยากถามอะไรคนไทยคะ</div>
     <div class="controls">
-      <button type="button" onclick="speakMainText('row-speaking-tasks-3')">🔊</button>
-      <button type="button" onclick="togglePart('row-speaking-tasks-3', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('row-speaking-tasks-3', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('row-discussion-3')">🔊</button>
+      <button type="button" onclick="togglePart('row-discussion-3', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-discussion-3', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">sà-tǎa-ná-gaan thîi sǎam : jâo-nâa-thîi khɔ̌ɔ-thôot thîi tam-ngaan cháa, lɔɔng pûut dtɔ̀ɔp glàp yàang sù-pâap wâa &#39;mâi-bpen-rai&#39; kâ</div>
-    <div class="support-text en-support">Scenario 3: An officer apologises for working slowly. Practice replying politely with &#39;mâi-bpen-rai&#39;.</div>
-
-    
-    <details class="examples" id="row-speaking-tasks-3-examples" data-tts-lang="th-TH">
+    <div class="ipa ipa-support">tâa maa mʉang tai <br>yàak tǎam à-rai kon tai ká</div>
+    <div class="support-text en-support">If you come to Thailand, <br>what do you want to ask Thai people?</div>
+    <details class="examples" id="row-discussion-3-examples" data-tts-lang="th-TH">
       <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        ไม่เป็นไรครับ ผมรอได้ สบายมากครับ ขอบคุณที่ช่วยนะครับ
-      </div>
-
+      <div class="examples-main main-text thai">ขอรบกวนหน่อย <br>นวดเท้าที่ไหนดี</div>
       <div class="controls">
-        <button type="button" onclick="speakMainText('row-speaking-tasks-3-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-speaking-tasks-3-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-speaking-tasks-3-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">mâi-bpen-rai kráp, pǒm rɔɔ dâi, sà-baai mâak kráp, khɔ̀ɔp-khun thîi chûai ná kráp</div>
-      <div class="support-text en-support">No problem at all. I can wait, no worries. Thank you for helping!</div>
+      <button type="button" onclick="speakMainText('row-discussion-3-examples')">🔊</button>
+      <button type="button" onclick="togglePart('row-discussion-3-examples', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-discussion-3-examples', 'support')">EN</button>
+    </div>
+      <div class="ipa ipa-support">kɔ̌ɔ róp-guan nɔ̀i <br>nûat táo tîi-nǎi dii</div>
+      <div class="support-text en-support">Sorry to bother you. <br>Where's a good place for a foot massage?</div>
     </details>
-  
   </article>
 </section>
 
 <section class="section">
-  <div class="heading-block" id="section-กิจกรรมเสริม-ฝึกพูดเพิ่มเติม" data-tts-lang="th-TH">
-    <h2 class="section-title">กิจกรรมเสริม: ฝึกพูดเพิ่มเติม</h2>
+  <div class="heading-block" id="section-speaking" data-tts-lang="th-TH">
+    <h2 class="section-title">ฝึกพูด</h2>
     <div class="controls heading-controls">
-      <button type="button" onclick="speakMainText('section-กิจกรรมเสริม-ฝึกพูดเพิ่มเติม')">🔊</button>
-      <button type="button" onclick="togglePart('section-กิจกรรมเสริม-ฝึกพูดเพิ่มเติม', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('section-กิจกรรมเสริม-ฝึกพูดเพิ่มเติม', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('section-speaking')">🔊</button>
+      <button type="button" onclick="togglePart('section-speaking', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('section-speaking', 'support')">EN</button>
     </div>
-    <div class="ipa ipa-support">gìt-jà-gam sə̌əm : fʉ̀k pûut phə̂əm-dtəəm</div>
-    <div class="support-text en-support">Extension Activities: Extra Speaking Practice</div>
+    <div class="ipa ipa-support">fʉ̀k pûut</div>
+    <div class="support-text en-support">Speaking Tasks</div>
   </div>
-  <article class="card text-block" id="row-extension-activities-1" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">⚡</span>
-    </div>
-
-    <div class="main-text thai">เกมตอบเร็ว: เค้กพูดสถานการณ์ แล้วเลือกว่าควรตอบ ไม่เป็นไร, เกรงใจ หรือ ขอรบกวน ค่ะ</div>
-
+  <article class="card text-block" id="row-task-1" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">1️⃣</span></div>
+    <div class="main-text thai">กินข้าวกับเค้ก <br>เค้กจะซื้ออาหาร <br>คุณเกรงใจ แล้วสั่งอาหาร</div>
     <div class="controls">
-      <button type="button" onclick="speakMainText('row-extension-activities-1')">🔊</button>
-      <button type="button" onclick="togglePart('row-extension-activities-1', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('row-extension-activities-1', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('row-task-1')">🔊</button>
+      <button type="button" onclick="togglePart('row-task-1', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-task-1', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">geem dtɔ̀ɔp reo : khéek pûut sà-tǎa-ná-gaan, lɛ́ɛo lʉ̂ak wâa khuan dtɔ̀ɔp &#39;mâi-bpen-rai&#39;, &#39;greeng-jai&#39; rʉ̌ʉ &#39;khɔ̌ɔ róp-guan&#39; kâ</div>
-    <div class="support-text en-support">Quick Response Game: Cake gives a situation; decide quickly whether to reply with &#39;mâi-bpen-rai&#39;, &#39;greeng-jai&#39;, or &#39;khɔ̌ɔ róp-guan&#39;.</div>
-
-    
-    <details class="examples" id="row-extension-activities-1-examples" data-tts-lang="th-TH">
-      <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        สถานการณ์: มีคนขอโทษคุณ / ตอบ: ไม่เป็นไรครับ
-      </div>
-
+    <div class="ipa ipa-support">gin kâao gàp kéek <br>kéek jà sʉ́ʉ aa-hǎan <br>kun greeng-jai, lɛ́ɛw sàng aa-hǎan</div>
+    <div class="support-text en-support">Task 1: Eat with Cake. <br>Cake wants to buy the food. <br>Say you don't want to trouble Cake, then order.</div>
+    <details class="examples" id="row-task-1-examples" data-tts-lang="th-TH">
+      <summary>You can say</summary>
+      <div class="examples-main main-text thai">เกรงใจ <br>ขอข้าวผัด ใส่ไข่ด้วย <br>ไม่ใส่พริก <br>ขอน้ำเย็นหนึ่งแก้ว <br>อร่อยจริงๆ</div>
       <div class="controls">
-        <button type="button" onclick="speakMainText('row-extension-activities-1-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-extension-activities-1-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-extension-activities-1-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">sà-tǎa-ná-gaan : mii khon khɔ̌ɔ-thôot khun / dtɔ̀ɔp : mâi-bpen-rai kráp</div>
-      <div class="support-text en-support">Situation: Someone apologises to you. / Answer: It is fine (No problem).</div>
+      <button type="button" onclick="speakMainText('row-task-1-examples')">🔊</button>
+      <button type="button" onclick="togglePart('row-task-1-examples', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-task-1-examples', 'support')">EN</button>
+    </div>
+      <div class="ipa ipa-support">greeng-jai <br>kɔ̌ɔ kâao-pàt, sài kài dûai <br>mâi sài prík <br>kɔ̌ɔ náam-yen nʉ̀ng gɛ̂ɛo <br>à-rɔ̀i jing-jing</div>
+      <div class="support-text en-support">I don't want to trouble you. <br>Fried rice with egg, please. <br>No chillies. <br>A glass of cold water, please. <br>Really delicious.</div>
     </details>
-  
   </article>
-<article class="card text-block" id="row-extension-activities-2" data-tts-lang="th-TH">
-    <div class="meta">
-      <span class="emoji">🍗</span>
-    </div>
-
-    <div class="main-text thai">บทบาทสมมติเสริม: ชวนเพื่อนร่วมงานไปกินข้าวมันไก่ทอดหน้ามหาวิทยาลัย</div>
-
+  <article class="card text-block" id="row-task-2" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">2️⃣</span></div>
+    <div class="main-text thai">ขอรบกวนหน่อย! <br>ถามทางเค้ก ฟัง <br>เลือก A B C หรือ D</div>
     <div class="controls">
-      <button type="button" onclick="speakMainText('row-extension-activities-2')">🔊</button>
-      <button type="button" onclick="togglePart('row-extension-activities-2', 'ipa')">IPA</button>
-      <button type="button" onclick="togglePart('row-extension-activities-2', 'support')">EN</button>
+      <button type="button" onclick="speakMainText('row-task-2')">🔊</button>
+      <button type="button" onclick="togglePart('row-task-2', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-task-2', 'support')">EN</button>
     </div>
-
-    <div class="ipa ipa-support">bòt-bàat sǒm-mút sə̌əm : chuan pʉ̂an-rûam-ngaan bpai gin khâao-man-gài-tâwt nâa má-hǎa-wít-thá-yaa-lai</div>
-    <div class="support-text en-support">Extra Role-play: Invite a colleague to eat fried chicken rice in front of the university, politely offering to buy lunch.</div>
-
-    
-    <details class="examples" id="row-extension-activities-2-examples" data-tts-lang="th-TH">
-      <summary>Examples</summary>
-
-      <div class="examples-main main-text thai">
-        เที่ยงนี้ไปกินข้าวมันไก่ทอดกันไหมครับ ผมเลี้ยงเอง ไม่ต้องเกรงใจครับ
-      </div>
-
+    <div class="ipa ipa-support">kɔ̌ɔ róp-guan nɔ̀i! <br>tǎam taang kéek, fang <br>lʉ̂ak A B C rʉ̌ʉ D</div>
+    <div class="support-text en-support">Task 2: Sorry to bother you! <br>Ask Cake the way to the 4 places and listen. <br>Choose A, B, C or D.</div>
+    <svg class="map" viewBox="0 0 320 300" role="img" aria-label="Map: A is left after 1 minute, B is right after 1 minute, C is left after 5 minutes, D is right after 5 minutes"><rect width="320" height="300" rx="14" fill="#eef6ea"/><g fill="#d9d9d9"><rect x="146" y="20" width="28" height="250"/><rect x="20" y="92" width="280" height="24"/><rect x="20" y="202" width="280" height="24"/></g><rect x="30" y="34" width="66" height="50" rx="8" fill="#fff" stroke="#4a90d9" stroke-width="2"/><text x="63" y="67" text-anchor="middle" font-size="24" font-weight="700" fill="#1f4e79">C</text><rect x="224" y="34" width="66" height="50" rx="8" fill="#fff" stroke="#4a90d9" stroke-width="2"/><text x="257" y="67" text-anchor="middle" font-size="24" font-weight="700" fill="#1f4e79">D</text><rect x="30" y="144" width="66" height="50" rx="8" fill="#fff" stroke="#4a90d9" stroke-width="2"/><text x="63" y="177" text-anchor="middle" font-size="24" font-weight="700" fill="#1f4e79">A</text><rect x="224" y="144" width="66" height="50" rx="8" fill="#fff" stroke="#4a90d9" stroke-width="2"/><text x="257" y="177" text-anchor="middle" font-size="24" font-weight="700" fill="#1f4e79">B</text><text x="160" y="109" text-anchor="middle" font-size="13" fill="#444">5 นาที</text><text x="160" y="219" text-anchor="middle" font-size="13" fill="#444">1 นาที</text><text x="160" y="292" text-anchor="middle" font-size="22">🧍⬆️</text></svg>
+    <div class="mp-row" data-ans="C"><span>ห้องสมุด<small>hɔ̂ɔng-sà-mùt</small></span><select aria-label="ห้องสมุด"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+    <div class="mp-row" data-ans="B"><span>โรงพยาบาล<small>roong-pá-yaa-baan</small></span><select aria-label="โรงพยาบาล"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+    <div class="mp-row" data-ans="A"><span>ห้องน้ำ<small>hɔ̂ɔng-náam</small></span><select aria-label="ห้องน้ำ"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+    <div class="mp-row" data-ans="D"><span>โบสถ์<small>bòot</small></span><select aria-label="โบสถ์"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+    <p><button type="button" class="cq-say" onclick="checkMap(this)">✓ Check</button> <b aria-live="polite"></b></p>
+    <details class="examples" id="row-task-2-examples" data-tts-lang="th-TH">
+      <summary>You can say</summary>
+      <div class="examples-main main-text thai">ขอรบกวนหน่อย <br>โรงพยาบาลอยู่ที่ไหน <br>ไกลไหม <br>อีกครั้ง</div>
       <div class="controls">
-        <button type="button" onclick="speakMainText('row-extension-activities-2-examples')">🔊</button>
-        <button type="button" onclick="togglePart('row-extension-activities-2-examples', 'ipa')">IPA</button>
-        <button type="button" onclick="togglePart('row-extension-activities-2-examples', 'support')">EN</button>
-      </div>
-
-      <div class="ipa ipa-support">thîang níi bpai gin khâao-man-gài-tâwt gan mái kráp, pǒm líang eeng, mâi dtɔ̂ng greeng-jai kráp</div>
-      <div class="support-text en-support">Shall we go eat fried chicken rice this noon? My treat, no need to feel greeng-jai!</div>
+      <button type="button" onclick="speakMainText('row-task-2-examples')">🔊</button>
+      <button type="button" onclick="togglePart('row-task-2-examples', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-task-2-examples', 'support')">EN</button>
+    </div>
+      <div class="ipa ipa-support">kɔ̌ɔ róp-guan nɔ̀i <br>roong-pá-yaa-baan yùu tîi-nǎi <br>glai mái <br>ìik-kráng</div>
+      <div class="support-text en-support">Sorry to bother you. <br>Where is the hospital? <br>Is it far? <br>One more time.</div>
     </details>
-  
+  </article>
+  <article class="card text-block" id="row-task-2-cake" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">🔒</span></div>
+    <div class="main-text thai">การ์ดของเค้ก</div>
+    <div class="controls">
+      <button type="button" onclick="speakMainText('row-task-2-cake')">🔊</button>
+      <button type="button" onclick="togglePart('row-task-2-cake', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-task-2-cake', 'support')">EN</button>
+    </div>
+    <div class="ipa ipa-support">gáat kɔ̌ɔng kéek</div>
+    <div class="support-text en-support">Cake's card: the way to each place</div>
+    <details class="examples" id="row-task-2-cake-examples" data-tts-lang="th-TH">
+      <summary>🔒 Cake's card (don't open yet)</summary>
+      <div class="examples-main main-text thai">ห้องสมุด: ตรงไป 5 นาที แล้วเลี้ยวซ้ายค่ะ <br>โรงพยาบาล: ตรงไป 1 นาที แล้วเลี้ยวขวาค่ะ <br>ห้องน้ำ: ตรงไป 1 นาที แล้วเลี้ยวซ้ายค่ะ <br>โบสถ์: ตรงไป 5 นาที แล้วเลี้ยวขวาค่ะ</div>
+      <div class="controls">
+      <button type="button" onclick="speakMainText('row-task-2-cake-examples')">🔊</button>
+      <button type="button" onclick="togglePart('row-task-2-cake-examples', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-task-2-cake-examples', 'support')">EN</button>
+    </div>
+      <div class="ipa ipa-support">hɔ̂ɔng-sà-mùt: dtrong bpai hâa naa-tii, lɛ́ɛw líao sáai kâ <br>roong-pá-yaa-baan: dtrong bpai nʉ̀ng naa-tii, lɛ́ɛw líao kwǎa kâ <br>hɔ̂ɔng-náam: dtrong bpai nʉ̀ng naa-tii, lɛ́ɛw líao sáai kâ <br>bòot: dtrong bpai hâa naa-tii, lɛ́ɛw líao kwǎa kâ</div>
+      <div class="support-text en-support">Library: straight for 5 minutes, then left. (C) <br>Hospital: straight for 1 minute, then right. (B) <br>Restroom: straight for 1 minute, then left. (A) <br>Church: straight for 5 minutes, then right. (D)</div>
+    </details>
+  </article>
+  <article class="card text-block" id="row-task-2-swap" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">🔄</span></div>
+    <div class="main-text thai">เค้กถามทาง คุณบอกทาง <br>ไม่บอก A B C D</div>
+    <div class="controls">
+      <button type="button" onclick="speakMainText('row-task-2-swap')">🔊</button>
+      <button type="button" onclick="togglePart('row-task-2-swap', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-task-2-swap', 'support')">EN</button>
+    </div>
+    <div class="ipa ipa-support">kéek tǎam taang, kun bɔ̀ɔk taang <br>mâi bɔ̀ɔk A B C D</div>
+    <div class="support-text en-support">Now swap: Cake asks the way and you tell Cake. <br>Don't say the letter. Cake finds the place.</div>
+    <details class="examples" id="row-task-2-swap-examples" data-tts-lang="th-TH">
+      <summary>You can say</summary>
+      <div class="examples-main main-text thai">เดินตรงไป 5 นาที <br>แล้วเลี้ยวขวา <br>ไม่เป็นไร</div>
+      <div class="controls">
+      <button type="button" onclick="speakMainText('row-task-2-swap-examples')">🔊</button>
+      <button type="button" onclick="togglePart('row-task-2-swap-examples', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-task-2-swap-examples', 'support')">EN</button>
+    </div>
+      <div class="ipa ipa-support">dəən dtrong bpai hâa naa-tii <br>lɛ́ɛw líao kwǎa <br>mâi-bpen-rai</div>
+      <div class="support-text en-support">Walk straight for 5 minutes, <br>then turn right. <br>You're welcome.</div>
+    </details>
+  </article>
+  <article class="card text-block" id="row-task-3" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">3️⃣</span></div>
+    <div class="main-text thai">ไปเที่ยวกับเค้ก <br>ว่างเมื่อไร ถามเค้ก</div>
+    <div class="controls">
+      <button type="button" onclick="speakMainText('row-task-3')">🔊</button>
+      <button type="button" onclick="togglePart('row-task-3', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-task-3', 'support')">EN</button>
+    </div>
+    <div class="ipa ipa-support">bpai tîao gàp kéek <br>wâang mʉ̂a-rài? tǎam kéek</div>
+    <div class="support-text en-support">Task 3: Hang out with Cake. <br>When are you both free? Ask Cake and find one time.</div>
+    <div class="info"><b>👨 ไบรอัน</b><ul><li><span>พรุ่งนี้<small>prûng-níi</small></span><span>ว่าง ✓<small>wâang</small></span></li><li><span>วันศุกร์หน้า<small>wan-sùk-nâa</small></span><span>ไม่ว่าง ✗<small>mâi wâang</small></span></li><li><span>วันเสาร์ ตอนเช้า<small>wan-sǎo dtɔɔn-cháo</small></span><span>ว่าง ✓<small>wâang</small></span></li><li><span>วันเสาร์ ตอนกลางคืน<small>wan-sǎo dtɔɔn glaang-kʉʉn</small></span><span>ไม่ว่าง ✗<small>mâi wâang</small></span></li></ul></div>
+    <p class="info-note">สมมติ สำหรับฝึก · made up for practice</p>
+    <details class="examples" id="row-task-3-examples" data-tts-lang="th-TH">
+      <summary>You can say</summary>
+      <div class="examples-main main-text thai">พรุ่งนี้ว่างไหม <br>ไม่เป็นไร <br>วันเสาร์ว่างไหม <br>ไปไหนดี</div>
+      <div class="controls">
+      <button type="button" onclick="speakMainText('row-task-3-examples')">🔊</button>
+      <button type="button" onclick="togglePart('row-task-3-examples', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-task-3-examples', 'support')">EN</button>
+    </div>
+      <div class="ipa ipa-support">prûng-níi wâang mái <br>mâi-bpen-rai <br>wan-sǎo wâang mái <br>bpai nǎi dii</div>
+      <div class="support-text en-support">Are you free tomorrow? <br>That's OK. <br>Are you free on Saturday? <br>Where shall we go?</div>
+    </details>
+  </article>
+  <article class="card text-block" id="row-task-3-cake" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">🔒</span></div>
+    <div class="main-text thai">การ์ดของเค้ก</div>
+    <div class="controls">
+      <button type="button" onclick="speakMainText('row-task-3-cake')">🔊</button>
+      <button type="button" onclick="togglePart('row-task-3-cake', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-task-3-cake', 'support')">EN</button>
+    </div>
+    <div class="ipa ipa-support">gáat kɔ̌ɔng kéek</div>
+    <div class="support-text en-support">Cake's card: when Cake is free</div>
+    <details class="examples" id="row-task-3-cake-examples" data-tts-lang="th-TH">
+      <summary>🔒 Cake's card (don't open yet)</summary>
+      <div class="examples-main main-text thai">พรุ่งนี้ไม่ว่างค่ะ ไปโรงพยาบาล <br>วันศุกร์หน้าว่างค่ะ <br>วันเสาร์ ตอนเช้าว่างค่ะ <br>วันเสาร์ ตอนกลางคืนว่างค่ะ</div>
+      <div class="controls">
+      <button type="button" onclick="speakMainText('row-task-3-cake-examples')">🔊</button>
+      <button type="button" onclick="togglePart('row-task-3-cake-examples', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-task-3-cake-examples', 'support')">EN</button>
+    </div>
+      <div class="ipa ipa-support">prûng-níi mâi wâang kâ, bpai roong-pá-yaa-baan <br>wan-sùk-nâa wâang kâ <br>wan-sǎo dtɔɔn-cháo wâang kâ <br>wan-sǎo dtɔɔn glaang-kʉʉn wâang kâ</div>
+      <div class="support-text en-support">Not free tomorrow (going to the hospital). <br>Free next Friday. <br>Free on Saturday morning. (the answer) <br>Free on Saturday night.</div>
+    </details>
+  </article>
+</section>
+
+<section class="section">
+  <div class="heading-block" id="section-extra" data-tts-lang="th-TH">
+    <h2 class="section-title">กิจกรรมเพิ่มเติม</h2>
+    <div class="controls heading-controls">
+      <button type="button" onclick="speakMainText('section-extra')">🔊</button>
+      <button type="button" onclick="togglePart('section-extra', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('section-extra', 'support')">EN</button>
+    </div>
+    <div class="ipa ipa-support">gìt-jà-gam pə̂əm-dtəəm</div>
+    <div class="support-text en-support">Extra Activities</div>
+  </div>
+  <article class="card text-block" id="row-extra-1" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">🎓</span></div>
+    <div class="main-text thai">พูดกับมหาลัยที่เมืองไทย</div>
+    <div class="controls">
+      <button type="button" onclick="speakMainText('row-extra-1')">🔊</button>
+      <button type="button" onclick="togglePart('row-extra-1', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-extra-1', 'support')">EN</button>
+    </div>
+    <div class="ipa ipa-support">pûut gàp má-hǎa-lai tîi mʉang tai</div>
+    <div class="support-text en-support">Talk to a university in Thailand. Say who you are and what you want.</div>
+    <details class="examples" id="row-extra-1-examples" data-tts-lang="th-TH">
+      <summary>You can say</summary>
+      <div class="examples-main main-text thai">ขอรบกวนหน่อย <br>ผมเป็นนักอาชญาวิทยาที่อเมริกา <br>ผมสนใจคอแล็บกับมหาลัยคุณ</div>
+      <div class="controls">
+      <button type="button" onclick="speakMainText('row-extra-1-examples')">🔊</button>
+      <button type="button" onclick="togglePart('row-extra-1-examples', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-extra-1-examples', 'support')">EN</button>
+    </div>
+      <div class="ipa ipa-support">kɔ̌ɔ róp-guan nɔ̀i <br>pǒm bpen nák-àat-chá-yaa-wít-tá-yaa tîi à-mee-rí-gaa <br>pǒm sǒn-jai kɔɔ-lɛ̀p gàp má-hǎa-lai kun</div>
+      <div class="support-text en-support">Sorry to bother you. <br>I'm a criminologist in America. <br>I'm interested in collaborating with your university.</div>
+    </details>
+  </article>
+  <article class="card text-block" id="row-extra-2" data-tts-lang="th-TH">
+    <div class="meta"><span class="emoji">🪷</span></div>
+    <div class="main-text thai">ไปไหว้พระ <br>ถามพระอาจารย์</div>
+    <div class="controls">
+      <button type="button" onclick="speakMainText('row-extra-2')">🔊</button>
+      <button type="button" onclick="togglePart('row-extra-2', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-extra-2', 'support')">EN</button>
+    </div>
+    <div class="ipa ipa-support">bpai wâi prá <br>tǎam prá aa-jaan</div>
+    <div class="support-text en-support">You go to pay respect to the Buddha. <br>Ask the monk.</div>
+    <details class="examples" id="row-extra-2-examples" data-tts-lang="th-TH">
+      <summary>You can say</summary>
+      <div class="examples-main main-text thai">ขอรบกวนหน่อย <br>ผมทำบุญกับพระอาจารย์ได้ไหม <br>ซื้อธูปเทียนที่ไหน</div>
+      <div class="controls">
+      <button type="button" onclick="speakMainText('row-extra-2-examples')">🔊</button>
+      <button type="button" onclick="togglePart('row-extra-2-examples', 'ipa')">IPA</button>
+      <button type="button" onclick="togglePart('row-extra-2-examples', 'support')">EN</button>
+    </div>
+      <div class="ipa ipa-support">kɔ̌ɔ róp-guan nɔ̀i <br>pǒm tam-bun gàp prá aa-jaan dâi mái <br>sʉ́ʉ tûup-tian tîi-nǎi</div>
+      <div class="support-text en-support">Sorry to bother you. <br>Can I make merit with you? <br>Where can I buy incense and candles?</div>
+    </details>
   </article>
 </section>
 <footer>Generated from the edited Lesson_Builder sheet.</footer>
@@ -1373,6 +1013,7 @@ function togglePart(rowId, type) {
   }
 
   if (el) el.classList.toggle('show');
+  if (block.querySelector('.checklist')) block.classList.toggle(type === 'ipa' ? 'show-ipa' : 'show-en', el ? el.classList.contains('show') : undefined);
 }
 
 function speakMainText(rowId) {
@@ -1405,6 +1046,65 @@ function toggleThaiFont() {
   }
 })();
 
+
+function pickOpt(btn) {
+  const q = btn.closest('.cq'), good = btn.dataset.ok === '1', r = q.querySelector('.cq-r');
+  q.querySelectorAll('.cq-opt').forEach(b => b.classList.remove('ok', 'no'));
+  btn.classList.add(good ? 'ok' : 'no');
+  r.textContent = good ? '✓ Correct!' : 'Try again!';
+  q.querySelector('.cq-say').hidden = !good;
+}
+function sayFull(btn) {
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(btn.closest('.cq').dataset.full);
+  u.lang = 'th-TH'; u.rate = 0.85;
+  speechSynthesis.speak(u);
+}
+function checkMap(btn) {
+  const rows = [...btn.closest('.card').querySelectorAll('.mp-row')]; let n = 0;
+  rows.forEach(r => { const v = r.querySelector('select').value, ok = v === r.dataset.ans; n += ok; r.classList.toggle('ok', ok); r.classList.toggle('no', !!v && !ok); });
+  btn.nextElementSibling.textContent = n + ' / ' + rows.length + (n === rows.length ? ' 🎉' : '');
+}
+// One button shows or hides the phonetics on the whole page.
+function toggleAllIpa(btn) {
+  const on = btn.getAttribute('aria-pressed') !== 'true';
+  btn.setAttribute('aria-pressed', on);
+  btn.textContent = on ? 'Hide all IPA' : 'Show all IPA';
+  document.querySelectorAll('.ipa-support').forEach(x => x.classList.toggle('show', on));
+}
+// Tick-box lists: ticks stay on this device; "ใช้แล้ว" counts them; 🔊 reads one word or phrase.
+function speakThai(btn) {
+  const t = (btn.dataset.say || '').replace(/\.\.\./g, ' ').trim();
+  if (!t) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t);
+  u.lang = 'th-TH';
+  u.rate = 0.85;
+  speechSynthesis.speak(u);
+}
+
+(function initChecklists() {
+  const prefix = 'talkacakeTick:' + location.pathname + ':';
+  const get = k => { try { return localStorage.getItem(prefix + k) === '1'; } catch (e) { return false; } };
+  const put = (k, on) => { try { on ? localStorage.setItem(prefix + k, '1') : localStorage.removeItem(prefix + k); } catch (e) {} };
+  document.querySelectorAll('.checklist').forEach(list => {
+    const boxes = [...list.querySelectorAll('input[type=checkbox]')];
+    const tally = list.nextElementSibling, count = tally.querySelector('.ck-count');
+    const update = () => {
+      const n = boxes.filter(b => b.checked).length;
+      count.textContent = 'ใช้แล้ว ' + n + '/' + boxes.length + ' · Used ' + n + '/' + boxes.length;
+    };
+    boxes.forEach(b => {
+      b.checked = get(b.dataset.key);
+      b.addEventListener('change', () => { put(b.dataset.key, b.checked); update(); });
+    });
+    tally.querySelector('.ck-clear').addEventListener('click', () => {
+      boxes.forEach(b => { b.checked = false; put(b.dataset.key, false); });
+      update();
+    });
+    update();
+  });
+})();
 </script>
 </body>
 </html>
